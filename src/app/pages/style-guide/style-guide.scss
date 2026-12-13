@@ -1,0 +1,452 @@
+@use 'abstracts' as *;
+
+// Bloque: guide (estructura de la página) ----------------------------------------------
+.guide {
+  display: grid;
+  gap: space(6);
+  padding-block: space(6) space(8);
+
+  @include mq(desktop) {
+    grid-template-columns: 14rem 1fr;
+    align-items: start;
+  }
+
+  &__toc {
+    padding: space(4);
+    @include surface;
+
+    @include mq(desktop) {
+      position: sticky;
+      top: calc(#{$header-height} + #{space(4)});
+      grid-row: span 6;
+    }
+  }
+
+  &__toc-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(2) space(4);
+    margin: 0;
+    padding-left: space(5);
+    font-size: fs('sm');
+
+    @include mq(desktop) {
+      flex-direction: column;
+    }
+  }
+
+  &__toc-link {
+    font-weight: fw('semibold');
+  }
+
+  &__section {
+    padding-bottom: space(7);
+    border-bottom: $border-width solid $color-border;
+  }
+
+  &__title {
+    @include heading('xl');
+    margin-bottom: space(3);
+  }
+
+  &__subtitle {
+    margin-block: space(6) space(3);
+    font-size: fs('md');
+  }
+
+  &__lead {
+    max-width: 48rem;
+    color: $color-text-muted;
+  }
+
+  &__code {
+    padding: 0.1em 0.35em;
+    @include mono;
+    font-size: 0.85em;
+    color: $color-secondary;
+    background-color: rgba($color-leather-light, 0.2);
+    border-radius: $radius-sm;
+  }
+
+  &__code--inverse {
+    color: $color-accent;
+    background-color: rgba($color-text, 0.35);
+  }
+
+  &__kbd {
+    padding: 0.1em 0.4em;
+    @include mono;
+    font-size: 0.85em;
+    border: $border-width solid $color-chrome-dark;
+    border-bottom-width: 2px;
+    border-radius: $radius-sm;
+  }
+
+  &__sample-input {
+    max-width: 28rem;
+    margin-bottom: space(4);
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(3);
+  }
+
+  &__fields {
+    display: grid;
+    gap: space(4);
+
+    @include mq(tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mq(desktop) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__stack {
+    display: flex;
+    flex-direction: column;
+    gap: space(3);
+  }
+
+  &__card {
+    max-width: 24rem;
+  }
+}
+
+// Bloque: swatches ---------------------------------------------------------------------
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: space(4);
+  padding: 0;
+  list-style: none;
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: space(1);
+  padding-bottom: space(3);
+  overflow: hidden;
+  font-size: fs('xs');
+  @include surface;
+
+  &__color {
+    display: block;
+    height: 5rem;
+    margin-bottom: space(2);
+    border-bottom: $border-width solid $color-border;
+  }
+
+  &__name,
+  &__code,
+  &__contrast {
+    padding-inline: space(3);
+  }
+
+  &__name {
+    font-size: fs('sm');
+    font-weight: fw('semibold');
+  }
+
+  &__code {
+    @include mono;
+  }
+
+  &__code--muted {
+    color: $color-text-muted;
+  }
+
+  &__level {
+    display: inline-block;
+    margin-left: space(1);
+    padding: 0 space(1);
+    font-weight: fw('semibold');
+    color: $color-white;
+    background-color: $color-success;
+    border-radius: $radius-sm;
+  }
+
+  &__level--fail {
+    background-color: $color-chrome-dark;
+  }
+}
+
+// Bloque: fonts ---------------------------------------------------------------------------
+.fonts {
+  display: grid;
+  gap: space(4);
+  margin-top: space(4);
+  padding: 0;
+  list-style: none;
+
+  @include mq(tablet) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: space(1);
+    padding: space(4);
+    @include surface;
+  }
+
+  &__sample {
+    font-size: fs('3xl');
+    line-height: 1;
+    color: $color-primary;
+  }
+
+  &__name {
+    font-size: fs('md');
+    font-weight: fw('bold');
+  }
+
+  &__role {
+    font-size: fs('sm');
+    color: $color-text-muted;
+  }
+
+  &__stack {
+    font-family: $font-mono;
+    font-size: fs('xs');
+    color: $color-text-muted;
+  }
+}
+
+// Bloque: headings (especímenes) -------------------------------------------------------
+.headings {
+  display: flex;
+  flex-direction: column;
+  gap: space(4);
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    line-height: $line-height-tight;
+  }
+
+  &__tag {
+    margin-bottom: space(1);
+    font-family: $font-mono;
+    font-size: fs('xs');
+    font-weight: fw('regular');
+    color: $color-text-muted;
+  }
+
+  &__item--h1 {
+    @include heading('2xl');
+
+    @include mq(tablet) {
+      font-size: fs('4xl');
+    }
+  }
+
+  &__item--h2 {
+    @include heading('2xl');
+  }
+
+  &__item--h3 {
+    @include heading('lg');
+  }
+
+  &__item--body {
+    font-size: fs('base');
+    line-height: $line-height-base;
+  }
+
+  &__item--mono {
+    @include mono;
+    font-size: fs('sm');
+  }
+}
+
+// Bloque: type-scale ------------------------------------------------------------------------
+.type-scale {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: space(1);
+    padding-block: space(3);
+    border-bottom: $border-width solid $color-border;
+
+    @include mq(tablet) {
+      grid-template-columns: 7rem 9rem 1fr;
+      align-items: baseline;
+    }
+  }
+
+  &__token,
+  &__value {
+    @include mono;
+    font-size: fs('xs');
+    color: $color-text-muted;
+  }
+
+  &__sample {
+    overflow: hidden;
+    font-family: $font-display;
+    line-height: 1.1;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+// Bloque: spacing -----------------------------------------------------------------------------
+.spacing {
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
+  margin-top: space(4);
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr 3.5rem;
+    align-items: center;
+    gap: space(3);
+  }
+
+  &__token,
+  &__value {
+    @include mono;
+    font-size: fs('xs');
+  }
+
+  &__bar {
+    display: block;
+    height: 1rem;
+    background: linear-gradient(90deg, $color-primary, $color-primary-light);
+    border-radius: $radius-sm;
+  }
+}
+
+// Bloque: breakpoints ---------------------------------------------------------------------------
+.breakpoints {
+  display: grid;
+  gap: space(3);
+  padding: 0;
+  list-style: none;
+
+  @include mq(tablet) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    padding: space(4);
+    @include surface;
+  }
+
+  &__name {
+    font-weight: fw('semibold');
+    text-transform: capitalize;
+  }
+
+  &__value {
+    @include mono;
+    font-size: fs('xs');
+    color: $color-secondary;
+  }
+}
+
+// Bloque: elevations ------------------------------------------------------------------------------
+.elevations {
+  display: grid;
+  gap: space(5);
+  padding: 0;
+  list-style: none;
+
+  @include mq(tablet) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  &__item {
+    padding: space(6) space(4);
+    @include mono;
+    font-size: fs('xs');
+    text-align: center;
+    background-color: $color-surface;
+  }
+
+  &__item--sm {
+    border-radius: $radius-sm;
+    box-shadow: $shadow-sm;
+  }
+
+  &__item--md {
+    border-radius: $radius-md;
+    box-shadow: $shadow-md;
+  }
+
+  &__item--lg {
+    border-radius: $radius-lg;
+    box-shadow: $shadow-lg;
+  }
+}
+
+// Bloque: button-matrix ------------------------------------------------------------------------------
+.button-matrix {
+  margin-top: space(4);
+  overflow-x: auto;
+  @include surface;
+
+  &__table {
+    min-width: 52rem;
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  &__head {
+    padding: space(3);
+    font-size: fs('xs');
+    font-weight: fw('semibold');
+    text-align: left;
+    color: $color-text-muted;
+    border-bottom: $border-width solid $color-border;
+  }
+
+  &__cell {
+    padding: space(3);
+    border-bottom: $border-width solid $color-border;
+  }
+
+  &__cell--dark {
+    background-color: $color-primary-dark;
+  }
+}
+
+// Bloque: checklist ------------------------------------------------------------------------------------
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: space(3);
+  margin-top: space(4);
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    position: relative;
+    padding-left: space(6);
+  }
+
+  &__item::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    font-weight: fw('bold');
+    color: $color-success;
+  }
+}

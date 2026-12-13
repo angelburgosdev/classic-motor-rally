@@ -1,0 +1,283 @@
+<section class="page-intro" aria-labelledby="guide-title">
+  <div class="container">
+    <span class="page-intro__eyebrow">Sistema de diseño · v1.0</span>
+    <h1 id="guide-title" class="page-intro__title">Guía de estilo interactiva</h1>
+    <p class="page-intro__lead">
+      Tokens de diseño leídos en vivo desde <code class="guide__code guide__code--inverse">_variables.scss</code>
+      (a través de custom properties CSS) y componentes base en todos sus estados.
+    </p>
+  </div>
+</section>
+
+<div class="container guide">
+  <!-- Índice -->
+  <nav class="guide__toc" aria-label="Secciones de la guía">
+    <ol class="guide__toc-list">
+      <li><a class="guide__toc-link" routerLink="/guia-estilo" fragment="paleta">Paleta cromática</a></li>
+      <li><a class="guide__toc-link" routerLink="/guia-estilo" fragment="tipografia">Tipografía</a></li>
+      <li><a class="guide__toc-link" routerLink="/guia-estilo" fragment="espaciado">Espaciado y layout</a></li>
+      <li><a class="guide__toc-link" routerLink="/guia-estilo" fragment="botones">Botones</a></li>
+      <li><a class="guide__toc-link" routerLink="/guia-estilo" fragment="componentes">Componentes base</a></li>
+      <li><a class="guide__toc-link" routerLink="/guia-estilo" fragment="accesibilidad">Accesibilidad</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. Paleta -->
+  <section id="paleta" class="guide__section" aria-labelledby="palette-title">
+    <h2 id="palette-title" class="guide__title">1. Paleta cromática</h2>
+    <p class="guide__lead">
+      British Racing Green, burdeos, cuero y latón sobre fondos marfil. Cada muestra indica su
+      ratio de contraste WCAG frente al fondo marfil y al texto tinta.
+    </p>
+
+    @for (group of colorGroups(); track group.title) {
+      <h3 class="guide__subtitle">{{ group.title }}</h3>
+      <ul class="swatches">
+        @for (token of group.tokens; track token.name) {
+          <li class="swatch">
+            <span class="swatch__color" [style.background-color]="token.value" aria-hidden="true"></span>
+            <span class="swatch__name">{{ token.name }}</span>
+            <code class="swatch__code">{{ token.value }}</code>
+            <code class="swatch__code swatch__code--muted">--color-{{ token.name }}</code>
+            <span class="swatch__contrast">
+              Sobre marfil: <strong>{{ token.contrastIvory }}:1</strong>
+              <span
+                class="swatch__level"
+                [class.swatch__level--fail]="wcagLevel(token.contrastIvory) === 'No apto'"
+              >{{ wcagLevel(token.contrastIvory) }}</span>
+            </span>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+
+  <!-- 2. Tipografía -->
+  <section id="tipografia" class="guide__section" aria-labelledby="type-title">
+    <h2 id="type-title" class="guide__title">2. Tipografía</h2>
+
+    <ul class="fonts">
+      @for (font of fonts(); track font.name) {
+        <li class="fonts__item" [style.font-family]="font.value">
+          <span class="fonts__sample">Aa</span>
+          <span class="fonts__name">{{ font.name }}</span>
+          <span class="fonts__role">{{ font.role }}</span>
+          <code class="fonts__stack">{{ font.value }}</code>
+        </li>
+      }
+    </ul>
+
+    <h3 class="guide__subtitle">Jerarquía de encabezados</h3>
+    <div class="field guide__sample-input">
+      <label class="field__label" for="sample-text">Prueba tu propio texto</label>
+      <input
+        id="sample-text"
+        class="field__control"
+        type="text"
+        [value]="sampleText()"
+        (input)="onSampleText($event)"
+      />
+    </div>
+    <div class="headings">
+      <p class="headings__item headings__item--h1"><span class="headings__tag">h1 · 4xl</span>{{ sampleText() }}</p>
+      <p class="headings__item headings__item--h2"><span class="headings__tag">h2 · 2xl</span>{{ sampleText() }}</p>
+      <p class="headings__item headings__item--h3"><span class="headings__tag">h3 · lg</span>{{ sampleText() }}</p>
+      <p class="headings__item headings__item--body"><span class="headings__tag">body · base</span>{{ sampleText() }}</p>
+      <p class="headings__item headings__item--mono"><span class="headings__tag">mono · sm</span>TR1 · 48 km/h · 00:12:34.5</p>
+    </div>
+
+    <h3 class="guide__subtitle">Escala modular (ratio 1.25)</h3>
+    <ul class="type-scale">
+      @for (size of fontSizes(); track size.name) {
+        <li class="type-scale__item">
+          <code class="type-scale__token">--fs-{{ size.name }}</code>
+          <code class="type-scale__value">{{ size.value }} / {{ size.px }}px</code>
+          <span class="type-scale__sample" [style.font-size]="size.value">Classic Motor</span>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <!-- 3. Espaciado -->
+  <section id="espaciado" class="guide__section" aria-labelledby="space-title">
+    <h2 id="space-title" class="guide__title">3. Espaciado y layout</h2>
+    <p class="guide__lead">Escala basada en múltiplos de 4px. Función SCSS: <code class="guide__code">space(n)</code>.</p>
+    <ul class="spacing">
+      @for (s of spacing(); track s.name) {
+        <li class="spacing__item">
+          <code class="spacing__token">--space-{{ s.name }}</code>
+          <span class="spacing__bar" [style.width.px]="s.px" aria-hidden="true"></span>
+          <code class="spacing__value">{{ s.px }}px</code>
+        </li>
+      }
+    </ul>
+
+    <h3 class="guide__subtitle">Puntos de ruptura (Mobile-First)</h3>
+    <ul class="breakpoints">
+      @for (bp of breakpoints(); track bp.name) {
+        <li class="breakpoints__item">
+          <span class="breakpoints__name">{{ bp.name }}</span>
+          <code class="breakpoints__value">&#64;media (min-width: {{ bp.value }})</code>
+        </li>
+      }
+    </ul>
+
+    <h3 class="guide__subtitle">Radios y sombras</h3>
+    <ul class="elevations">
+      <li class="elevations__item elevations__item--sm">radius-sm · shadow-sm</li>
+      <li class="elevations__item elevations__item--md">radius-md · shadow-md</li>
+      <li class="elevations__item elevations__item--lg">radius-lg · shadow-lg</li>
+    </ul>
+  </section>
+
+  <!-- 4. Botones -->
+  <section id="botones" class="guide__section" aria-labelledby="buttons-title">
+    <h2 id="buttons-title" class="guide__title">4. Botones</h2>
+    <p class="guide__lead">
+      Bloque <code class="guide__code">.button</code> con modificadores de variante. La columna
+      "Interactivo" es real: pásale el ratón o navega con <kbd class="guide__kbd">Tab</kbd>.
+    </p>
+
+    <div class="button-matrix" role="region" aria-label="Matriz de estados de botones" tabindex="0">
+      <table class="button-matrix__table">
+        <thead>
+          <tr>
+            <th class="button-matrix__head" scope="col">Variante</th>
+            <th class="button-matrix__head" scope="col">Interactivo</th>
+            @for (state of buttonStates; track state.label) {
+              <th class="button-matrix__head" scope="col">{{ state.label }}</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (variant of buttonVariants; track variant.label) {
+            <tr>
+              <th class="button-matrix__head" scope="row">{{ variant.label }}</th>
+              <td class="button-matrix__cell">
+                <button type="button" class="button button--small" [class]="variant.modifier">Probar</button>
+              </td>
+              @for (state of buttonStates; track state.label) {
+                <td class="button-matrix__cell">
+                  <span
+                    class="button button--small"
+                    [class]="variant.modifier + ' ' + state.modifier"
+                    aria-hidden="true"
+                  >{{ state.label }}</span>
+                </td>
+              }
+            </tr>
+          }
+          <tr>
+            <th class="button-matrix__head" scope="row">Inverso</th>
+            <td class="button-matrix__cell button-matrix__cell--dark" [attr.colspan]="buttonStates.length + 1">
+              <button type="button" class="button button--small button--inverse">Sobre fondo oscuro</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. Componentes -->
+  <section id="componentes" class="guide__section" aria-labelledby="components-title">
+    <h2 id="components-title" class="guide__title">5. Componentes base</h2>
+
+    <h3 class="guide__subtitle">Etiquetas (.badge)</h3>
+    <div class="guide__row">
+      <span class="badge badge--sport">Regularidad Sport</span>
+      <span class="badge badge--classic">Regularidad Clásica</span>
+      <span class="badge badge--exhibition">Concentración</span>
+      <span class="badge badge--outline">Enlace</span>
+    </div>
+
+    <h3 class="guide__subtitle">Campos de formulario (.field)</h3>
+    <div class="guide__fields">
+      <div class="field">
+        <label class="field__label" for="demo-default">Por defecto</label>
+        <input id="demo-default" class="field__control" type="text" placeholder="Marca del vehículo" />
+        <p class="field__hint">Texto de ayuda</p>
+      </div>
+      <div class="field field--valid">
+        <label class="field__label" for="demo-valid">Válido</label>
+        <input id="demo-valid" class="field__control" type="text" value="Jaguar" />
+        <p class="field__hint">Modificador --valid</p>
+      </div>
+      <div class="field field--invalid">
+        <label class="field__label" for="demo-invalid">Con error</label>
+        <input
+          id="demo-invalid"
+          class="field__control"
+          type="text"
+          value="1234XYZ9"
+          aria-invalid="true"
+          aria-describedby="demo-invalid-msg"
+        />
+        <p id="demo-invalid-msg" class="field__error">Matrícula no válida.</p>
+      </div>
+      <div class="field field--disabled">
+        <label class="field__label" for="demo-disabled">Deshabilitado</label>
+        <input id="demo-disabled" class="field__control" type="text" value="No editable" disabled />
+        <p class="field__hint">Modificador --disabled</p>
+      </div>
+      <div class="field">
+        <label class="field__label" for="demo-select">Selector</label>
+        <select id="demo-select" class="field__control">
+          <option>Regularidad Sport</option>
+          <option>Regularidad Clásica</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field__check" for="demo-check">
+          <input id="demo-check" class="field__checkbox" type="checkbox" checked />
+          <span>Casilla de verificación</span>
+        </label>
+      </div>
+    </div>
+
+    <h3 class="guide__subtitle">Avisos (.alert)</h3>
+    <div class="guide__stack">
+      <p class="alert alert--success"><span class="alert__body">Inscripción registrada correctamente.</span></p>
+      <p class="alert alert--info"><span class="alert__body">Las verificaciones abren a las 07:30 h.</span></p>
+      <p class="alert alert--error"><span class="alert__body">No se han podido cargar los datos.</span></p>
+    </div>
+
+    <h3 class="guide__subtitle">Separador cromado (.chrome-rule)</h3>
+    <hr class="chrome-rule" />
+
+    <h3 class="guide__subtitle">Tarjeta de vehículo (componente &lt;app-vehicle-card&gt;)</h3>
+    @if (sampleVehicle(); as v) {
+      <div class="guide__card">
+        <app-vehicle-card [vehicle]="v" [headingLevel]="3" />
+      </div>
+    }
+  </section>
+
+  <!-- 6. Accesibilidad -->
+  <section id="accesibilidad" class="guide__section" aria-labelledby="a11y-title">
+    <h2 id="a11y-title" class="guide__title">6. Accesibilidad</h2>
+    <ul class="checklist">
+      <li class="checklist__item">
+        <strong>Foco visible:</strong> anillo de 3px en latón con <code class="guide__code">:focus-visible</code>
+        (solo al navegar con teclado).
+      </li>
+      <li class="checklist__item">
+        <strong>Enlace de salto</strong> "Saltar al contenido principal" como primer elemento enfocable.
+      </li>
+      <li class="checklist__item">
+        <strong>Estructura semántica:</strong> header, nav, main, section, article, aside y footer.
+      </li>
+      <li class="checklist__item">
+        <strong>Idioma</strong> declarado con <code class="guide__code">&lt;html lang="es"&gt;</code> y texto
+        alternativo descriptivo en todas las imágenes.
+      </li>
+      <li class="checklist__item">
+        <strong>Formularios:</strong> etiquetas asociadas, aria-invalid, mensajes enlazados con
+        aria-describedby y resumen de errores enfocable.
+      </li>
+      <li class="checklist__item">
+        <strong>Movimiento reducido:</strong> se desactivan transiciones con
+        <code class="guide__code">prefers-reduced-motion</code>.
+      </li>
+    </ul>
+  </section>
+</div>
