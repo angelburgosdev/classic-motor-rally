@@ -1,0 +1,307 @@
+<section class="page-intro" aria-labelledby="registration-title">
+  <div class="container">
+    <span class="page-intro__eyebrow">Plazas limitadas · 60 equipos</span>
+    <h1 id="registration-title" class="page-intro__title">Inscripción de participantes</h1>
+    <p class="page-intro__lead">
+      Completa los datos del piloto y del vehículo. Los campos marcados con
+      <span aria-hidden="true">*</span><span class="visually-hidden">asterisco</span> son
+      obligatorios.
+    </p>
+  </div>
+</section>
+
+<section class="section" aria-label="Formulario de inscripción">
+  <div class="container registration">
+    @if (confirmation(); as data) {
+      <!-- Confirmación -->
+      <article id="confirmation" class="confirmation" tabindex="-1" aria-labelledby="confirm-title">
+        <p class="alert alert--success" role="status">
+          <span class="alert__body">Inscripción registrada correctamente.</span>
+        </p>
+        <h2 id="confirm-title" class="confirmation__title">
+          ¡Bienvenido al rally, {{ data.driver.firstName }}!
+        </h2>
+        <p class="confirmation__text">
+          Hemos recibido la preinscripción de tu
+          <strong>{{ data.vehicle.brand }} {{ data.vehicle.model }} ({{ data.vehicle.year }})</strong>
+          en la categoría <strong>{{ categoryLabel(data.vehicle.category) }}</strong>. Te enviaremos
+          las instrucciones de pago a <strong>{{ data.driver.email }}</strong>.
+        </p>
+        <dl class="confirmation__summary">
+          <div class="confirmation__row">
+            <dt class="confirmation__term">Piloto</dt>
+            <dd class="confirmation__value">{{ data.driver.firstName }} {{ data.driver.lastName }}</dd>
+          </div>
+          <div class="confirmation__row">
+            <dt class="confirmation__term">Copiloto</dt>
+            <dd class="confirmation__value">{{ data.driver.coDriver || 'Por confirmar' }}</dd>
+          </div>
+          <div class="confirmation__row">
+            <dt class="confirmation__term">Matrícula</dt>
+            <dd class="confirmation__value">{{ data.vehicle.plate.toUpperCase() }}</dd>
+          </div>
+          <div class="confirmation__row">
+            <dt class="confirmation__term">Importe total</dt>
+            <dd class="confirmation__value">{{ total() | currency: 'EUR' }}</dd>
+          </div>
+        </dl>
+        <div class="confirmation__actions">
+          <a class="button" routerLink="/itinerario">Consultar el programa</a>
+          <button type="button" class="button button--ghost" (click)="reset()">
+            Nueva inscripción
+          </button>
+        </div>
+      </article>
+    } @else {
+      <form class="form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <!-- Resumen de errores -->
+        @if (errorSummary().length) {
+          <div
+            id="error-summary"
+            class="error-summary"
+            role="alert"
+            tabindex="-1"
+            aria-labelledby="error-summary-title"
+          >
+            <h2 id="error-summary-title" class="error-summary__title">
+              Revisa {{ errorSummary().length }}
+              {{ errorSummary().length === 1 ? 'campo' : 'campos' }} antes de enviar
+            </h2>
+            <ul class="error-summary__list">
+              @for (err of errorSummary(); track err.id) {
+                <li>
+                  <a class="error-summary__link" [href]="'#' + err.id" (click)="focusField($event, err.id)">
+                    {{ err.label }}
+                  </a>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+
+        <!-- 1. Piloto -->
+        <fieldset class="form__section" formGroupName="driver">
+          <legend class="form__legend"><span class="form__step">1</span> Datos del piloto</legend>
+          <div class="form__grid">
+            @for (f of [
+              { key: 'firstName', label: 'Nombre', type: 'text', auto: 'given-name', hint: '' },
+              { key: 'lastName', label: 'Apellidos', type: 'text', auto: 'family-name', hint: '' },
+              { key: 'idNumber', label: 'DNI / NIE', type: 'text', auto: 'off', hint: 'Ej.: 12345678Z' },
+              { key: 'birthDate', label: 'Fecha de nacimiento', type: 'date', auto: 'bday', hint: 'Mayor de 18 años' },
+              { key: 'email', label: 'Correo electrónico', type: 'email', auto: 'email', hint: '' },
+              { key: 'phone', label: 'Teléfono', type: 'tel', auto: 'tel', hint: 'Ej.: 612 345 678' }
+            ]; track f.key) {
+              @let path = 'driver.' + f.key;
+              <div
+                class="field"
+                [class.field--invalid]="isInvalid(path)"
+                [class.field--valid]="isValid(path)"
+              >
+                <label class="field__label" [for]="fieldId(path)">
+                  {{ f.label }} <span class="field__required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  class="field__control"
+                  [id]="fieldId(path)"
+                  [type]="f.type"
+                  [formControlName]="f.key"
+                  [attr.autocomplete]="f.auto"
+                  required
+                  [attr.aria-invalid]="isInvalid(path)"
+                  [attr.aria-describedby]="fieldId(path) + '-msg'"
+                />
+                @if (isInvalid(path)) {
+                  <p class="field__error" [id]="fieldId(path) + '-msg'">{{ errorFor(path) }}</p>
+                } @else {
+                  <p class="field__hint" [id]="fieldId(path) + '-msg'">{{ f.hint }}</p>
+                }
+              </div>
+            }
+
+            <div class="field form__full">
+              <label class="field__label" for="f-driver-coDriver">Copiloto (opcional)</label>
+              <input
+                id="f-driver-coDriver"
+                class="field__control"
+                type="text"
+                formControlName="coDriver"
+                autocomplete="off"
+                aria-describedby="f-driver-coDriver-msg"
+              />
+              <p id="f-driver-coDriver-msg" class="field__hint">
+                Puedes indicarlo más adelante, antes de las verificaciones.
+              </p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 2. Vehículo -->
+        <fieldset class="form__section" formGroupName="vehicle">
+          <legend class="form__legend"><span class="form__step">2</span> Datos del vehículo</legend>
+          <div class="form__grid">
+            @for (f of [
+              { key: 'brand', label: 'Marca', type: 'text', hint: 'Ej.: Jaguar' },
+              { key: 'model', label: 'Modelo', type: 'text', hint: 'Ej.: E-Type Series 1' },
+              { key: 'year', label: 'Año de fabricación', type: 'number', hint: 'Histórico: ' + maxYear + ' o anterior' },
+              { key: 'plate', label: 'Matrícula', type: 'text', hint: 'Ej.: 1234 ABC o M-1234-AB' }
+            ]; track f.key) {
+              @let path = 'vehicle.' + f.key;
+              <div
+                class="field"
+                [class.field--invalid]="isInvalid(path)"
+                [class.field--valid]="isValid(path)"
+              >
+                <label class="field__label" [for]="fieldId(path)">
+                  {{ f.label }} <span class="field__required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  class="field__control"
+                  [id]="fieldId(path)"
+                  [type]="f.type"
+                  [formControlName]="f.key"
+                  required
+                  [attr.aria-invalid]="isInvalid(path)"
+                  [attr.aria-describedby]="fieldId(path) + '-msg'"
+                />
+                @if (isInvalid(path)) {
+                  <p class="field__error" [id]="fieldId(path) + '-msg'">{{ errorFor(path) }}</p>
+                } @else {
+                  <p class="field__hint" [id]="fieldId(path) + '-msg'">{{ f.hint }}</p>
+                }
+              </div>
+            }
+
+            <div
+              class="field form__full"
+              [class.field--invalid]="isInvalid('vehicle.category')"
+              [class.field--valid]="isValid('vehicle.category')"
+            >
+              <label class="field__label" for="f-vehicle-category">
+                Categoría <span class="field__required" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="f-vehicle-category"
+                class="field__control"
+                formControlName="category"
+                required
+                [attr.aria-invalid]="isInvalid('vehicle.category')"
+                aria-describedby="f-vehicle-category-msg"
+              >
+                <option value="" disabled>Selecciona una categoría</option>
+                @for (c of categories; track c[0]) {
+                  <option [value]="c[0]">{{ c[1] }}</option>
+                }
+              </select>
+              @if (isInvalid('vehicle.category')) {
+                <p id="f-vehicle-category-msg" class="field__error">{{ errorFor('vehicle.category') }}</p>
+              } @else {
+                <p id="f-vehicle-category-msg" class="field__hint">
+                  La Concentración no se cronometra.
+                </p>
+              }
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 3. Extras -->
+        <fieldset class="form__section" formGroupName="extras">
+          <legend class="form__legend"><span class="form__step">3</span> Comida y acompañantes</legend>
+          <div class="form__grid">
+            <div class="field" [class.field--invalid]="isInvalid('extras.guests')">
+              <label class="field__label" for="f-extras-guests">Acompañantes a la comida</label>
+              <input
+                id="f-extras-guests"
+                class="field__control"
+                type="number"
+                min="0"
+                max="4"
+                formControlName="guests"
+                [attr.aria-invalid]="isInvalid('extras.guests')"
+                aria-describedby="f-extras-guests-msg"
+              />
+              @if (isInvalid('extras.guests')) {
+                <p id="f-extras-guests-msg" class="field__error">{{ errorFor('extras.guests') }}</p>
+              } @else {
+                <p id="f-extras-guests-msg" class="field__hint">
+                  {{ guestFee | currency: 'EUR' }} por persona (máximo 4).
+                </p>
+              }
+            </div>
+
+            <div class="field form__full">
+              <label class="field__label" for="f-extras-notes">Observaciones (opcional)</label>
+              <textarea
+                id="f-extras-notes"
+                class="field__control form__textarea"
+                rows="3"
+                formControlName="notes"
+                aria-describedby="f-extras-notes-msg"
+              ></textarea>
+              <p id="f-extras-notes-msg" class="field__hint">
+                Alergias, necesidades de accesibilidad… ({{ notesLength() }}/300)
+              </p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 4. Legal -->
+        <fieldset class="form__section" formGroupName="legal">
+          <legend class="form__legend"><span class="form__step">4</span> Condiciones</legend>
+          <div class="form__checks">
+            @for (f of [
+              { key: 'rules', text: 'He leído y acepto el reglamento particular del rally y las normas de seguridad.' },
+              { key: 'privacy', text: 'Acepto la política de privacidad y el tratamiento de mis datos para gestionar la inscripción.' }
+            ]; track f.key) {
+              @let path = 'legal.' + f.key;
+              <div class="field" [class.field--invalid]="isInvalid(path)">
+                <label class="field__check" [for]="fieldId(path)">
+                  <input
+                    class="field__checkbox"
+                    type="checkbox"
+                    [id]="fieldId(path)"
+                    [formControlName]="f.key"
+                    required
+                    [attr.aria-invalid]="isInvalid(path)"
+                    [attr.aria-describedby]="isInvalid(path) ? fieldId(path) + '-msg' : null"
+                  />
+                  <span>{{ f.text }} <span class="field__required" aria-hidden="true">*</span></span>
+                </label>
+                @if (isInvalid(path)) {
+                  <p class="field__error" [id]="fieldId(path) + '-msg'">{{ errorFor(path) }}</p>
+                }
+              </div>
+            }
+          </div>
+        </fieldset>
+
+        <div class="form__actions">
+          <button type="submit" class="button button--secondary">Enviar inscripción</button>
+          <button type="button" class="button button--ghost" (click)="reset()">Borrar formulario</button>
+        </div>
+      </form>
+
+      <!-- Resumen de precio (se recalcula en vivo con signals) -->
+      <aside class="price" aria-labelledby="price-title">
+        <h2 id="price-title" class="price__title">Resumen</h2>
+        <dl class="price__list">
+          <div class="price__row">
+            <dt class="price__term">Inscripción equipo (piloto + copiloto)</dt>
+            <dd class="price__value">{{ baseFee | currency: 'EUR' }}</dd>
+          </div>
+          <div class="price__row">
+            <dt class="price__term">Acompañantes × {{ guests() }}</dt>
+            <dd class="price__value">{{ guests() * guestFee | currency: 'EUR' }}</dd>
+          </div>
+          <div class="price__row price__row--total">
+            <dt class="price__term">Total</dt>
+            <dd class="price__value" aria-live="polite">{{ total() | currency: 'EUR' }}</dd>
+          </div>
+        </dl>
+        <p class="price__note">
+          Incluye road-book, dorsales, placa de rally, seguro de la prueba y comida de hermandad para
+          el equipo.
+        </p>
+      </aside>
+    }
+  </div>
+</section>

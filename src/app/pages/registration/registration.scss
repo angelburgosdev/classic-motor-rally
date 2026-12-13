@@ -1,0 +1,221 @@
+@use 'abstracts' as *;
+
+// Bloque: registration (layout de la página) ------------------------------------------
+.registration {
+  display: grid;
+  gap: space(6);
+
+  @include mq(desktop) {
+    grid-template-columns: 1fr 22rem;
+    align-items: start;
+  }
+}
+
+// Bloque: form -------------------------------------------------------------------------
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: space(6);
+
+  &__section {
+    padding: space(5);
+    @include surface;
+    border-top: 4px solid $color-primary;
+
+    @include mq(tablet) {
+      padding: space(6);
+    }
+  }
+
+  // float + width: la leyenda deja de "cortar" el borde del fieldset
+  &__legend {
+    float: left;
+    width: 100%;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: space(3);
+    font-family: $font-display;
+    font-size: fs('lg');
+    font-weight: fw('bold');
+  }
+
+  &__step {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    @include mono;
+    font-size: fs('sm');
+    color: $color-text-inverse;
+    background-color: $color-secondary;
+    border-radius: 50%;
+  }
+
+  &__grid {
+    clear: both;
+    display: grid;
+    gap: space(4);
+    margin-top: space(4);
+
+    @include mq(tablet) {
+      grid-template-columns: 1fr 1fr;
+      gap: space(5);
+    }
+  }
+
+  &__full {
+    @include mq(tablet) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__textarea {
+    resize: vertical;
+  }
+
+  &__checks {
+    clear: both;
+    display: flex;
+    flex-direction: column;
+    gap: space(4);
+    margin-top: space(4);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(3);
+  }
+}
+
+// Bloque: error-summary ---------------------------------------------------------------
+.error-summary {
+  padding: space(5);
+  color: $color-error;
+  background-color: rgba($color-error, 0.06);
+  border: $border-width-strong solid $color-error;
+  border-radius: $radius-sm;
+
+  &:focus-visible {
+    @include focus-ring($color-error);
+  }
+
+  &__title {
+    font-size: fs('md');
+  }
+
+  &__list {
+    margin-top: space(3);
+    padding-left: space(5);
+  }
+
+  &__link {
+    font-weight: fw('semibold');
+    color: $color-error;
+  }
+}
+
+// Bloque: price -------------------------------------------------------------------------
+.price {
+  padding: space(5);
+  color: $color-text-inverse;
+  background-color: $color-primary-dark;
+  border-radius: $radius-md;
+  box-shadow: $shadow-md;
+
+  @include mq(desktop) {
+    position: sticky;
+    top: calc(#{$header-height} + #{space(4)});
+  }
+
+  &__title {
+    margin-bottom: space(4);
+    font-size: fs('lg');
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: space(3);
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    gap: space(4);
+    padding-bottom: space(3);
+    border-bottom: $border-width solid rgba($color-chrome, 0.2);
+  }
+
+  &__row--total {
+    font-size: fs('lg');
+    font-weight: fw('bold');
+    border-bottom: 0;
+  }
+
+  &__term {
+    font-size: fs('sm');
+    color: $color-chrome;
+  }
+
+  &__value {
+    margin: 0;
+    @include mono;
+    color: $color-accent;
+  }
+
+  &__note {
+    margin-top: space(4);
+    font-size: fs('xs');
+    color: $color-chrome;
+  }
+}
+
+// Bloque: confirmation -------------------------------------------------------------------
+.confirmation {
+  display: flex;
+  flex-direction: column;
+  gap: space(4);
+  max-width: 48rem;
+  padding: space(6);
+  @include surface;
+  border-top: 4px solid $color-success;
+
+  &:focus {
+    outline: none;
+  }
+
+  &__title {
+    @include heading('xl');
+  }
+
+  &__summary {
+    display: grid;
+    gap: space(2);
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    gap: space(4);
+    padding-block: space(2);
+    border-bottom: $border-width solid $color-border;
+  }
+
+  &__term {
+    font-weight: fw('semibold');
+    color: $color-text-muted;
+  }
+
+  &__value {
+    margin: 0;
+    @include mono;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(3);
+  }
+}
