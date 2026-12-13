@@ -1,0 +1,46 @@
+@let v = vehicle();
+<article class="vehicle-card" [class]="'vehicle-card--' + v.category">
+  <div class="vehicle-card__media">
+    <img
+      class="vehicle-card__image"
+      [src]="v.image"
+      [alt]="v.imageAlt"
+      width="400"
+      height="200"
+      loading="lazy"
+    />
+    <span class="vehicle-card__dorsal" aria-label="Dorsal {{ v.dorsal }}">#{{ v.dorsal }}</span>
+  </div>
+
+  <div class="vehicle-card__body">
+    <span class="badge" [class]="'badge--' + v.category">{{ categoryLabel() }}</span>
+
+    @if (headingLevel() === 2) {
+      <h2 class="vehicle-card__title">{{ v.brand }} <span class="vehicle-card__model">{{ v.model }}</span></h2>
+    } @else {
+      <h3 class="vehicle-card__title">{{ v.brand }} <span class="vehicle-card__model">{{ v.model }}</span></h3>
+    }
+
+    <dl class="vehicle-card__specs">
+      <div class="vehicle-card__spec">
+        <dt class="vehicle-card__spec-label">Año</dt>
+        <dd class="vehicle-card__spec-value">{{ v.year }}</dd>
+      </div>
+      <div class="vehicle-card__spec">
+        <dt class="vehicle-card__spec-label">Potencia</dt>
+        <dd class="vehicle-card__spec-value">{{ v.power }} CV</dd>
+      </div>
+      <div class="vehicle-card__spec">
+        <dt class="vehicle-card__spec-label">Cilindrada</dt>
+        <dd class="vehicle-card__spec-value">{{ v.displacement | number: '1.0-0' }} cc</dd>
+      </div>
+    </dl>
+
+    <p class="vehicle-card__summary">{{ v.summary }}</p>
+
+    <a class="vehicle-card__link" [routerLink]="['/catalogo', v.id]">
+      Ver ficha técnica<span class="visually-hidden"> de {{ v.brand }} {{ v.model }}</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</article>

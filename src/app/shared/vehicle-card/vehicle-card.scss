@@ -1,0 +1,125 @@
+@use 'abstracts' as *;
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.vehicle-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  @include surface;
+  border-top: 4px solid $color-primary;
+  transition:
+    transform $transition-base,
+    box-shadow $transition-base;
+
+  // La tarjeta entera "reacciona" al pasar el ratón o al enfocar su enlace
+  &:hover,
+  &:focus-within {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+  }
+
+  &--sport {
+    border-top-color: $color-secondary;
+  }
+
+  &--exhibition {
+    border-top-color: $color-leather;
+  }
+
+  &__media {
+    position: relative;
+    padding: space(4) space(3) space(2);
+    background:
+      radial-gradient(ellipse at 50% 85%, rgba($color-leather-light, 0.35), transparent 70%),
+      $color-bg;
+  }
+
+  &__image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+  }
+
+  &__dorsal {
+    position: absolute;
+    top: space(3);
+    right: space(3);
+    @include mono;
+    font-size: fs('xs');
+    font-weight: fw('semibold');
+    color: $color-text-muted;
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: space(3);
+    padding: space(4) space(5) space(5);
+  }
+
+  &__title {
+    font-size: fs('lg');
+  }
+
+  &__model {
+    display: block;
+    font-family: $font-body;
+    font-size: fs('base');
+    font-weight: fw('regular');
+    color: $color-text-muted;
+  }
+
+  &__specs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+    padding-block: space(3);
+    border-block: $border-width solid $color-border;
+  }
+
+  &__spec {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__spec-label {
+    @include eyebrow;
+    font-size: 0.625rem;
+    color: $color-text-muted;
+  }
+
+  &__spec-value {
+    margin: 0;
+    @include mono;
+    font-size: fs('sm');
+    font-weight: fw('semibold');
+  }
+
+  &__summary {
+    flex: 1;
+    font-size: fs('sm');
+    color: $color-text-muted;
+  }
+
+  &__link {
+    display: inline-flex;
+    gap: space(2);
+    font-weight: fw('semibold');
+    text-decoration: none;
+  }
+
+  // Área de clic ampliada a toda la tarjeta (patrón "card link")
+  &__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}

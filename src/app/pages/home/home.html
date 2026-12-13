@@ -1,0 +1,157 @@
+<!-- 1. Banner principal ---------------------------------------------------- -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__inner">
+    <div class="hero__content">
+      <p class="hero__eyebrow">Classic Motor Club presenta · I Edición</p>
+      <h1 id="hero-title" class="hero__title">
+        I Rally &amp; Concentración <em class="hero__title-accent">Histórica</em> Classic Motor
+      </h1>
+      @if (event(); as e) {
+        <p class="hero__meta">
+          <time class="hero__date" datetime="2027-05-22">{{ e.date }}</time>
+          <span class="hero__place">{{ e.meetingPoint }}</span>
+        </p>
+        <app-countdown class="hero__countdown" [target]="e.startDateTime" />
+      }
+      <div class="hero__actions">
+        <a class="button button--inverse" routerLink="/inscripcion">Inscribir mi vehículo</a>
+        <a class="button button--ghost hero__ghost" routerLink="/itinerario">Ver el itinerario</a>
+      </div>
+    </div>
+
+    <figure class="hero__figure">
+      <img
+        class="hero__image"
+        src="img/cars/jaguar-e-type-1965.svg"
+        alt="Ilustración de un Jaguar E-Type Roadster verde, imagen del cartel del rally"
+        width="400"
+        height="200"
+        fetchpriority="high"
+      />
+      <figcaption class="hero__caption">Dorsal n.º 1 · Jaguar E-Type, 1965</figcaption>
+    </figure>
+  </div>
+
+  <ul class="stats" aria-label="El rally en cifras">
+    @for (stat of stats(); track stat.label) {
+      <li class="stats__item">
+        <span class="stats__value">{{ stat.value }}</span>
+        <span class="stats__label">{{ stat.label }}</span>
+      </li>
+    }
+  </ul>
+</section>
+
+<!-- 2. Vehículos destacados ------------------------------------------------- -->
+<section class="section" aria-labelledby="featured-title">
+  <div class="container">
+    <header class="section__header">
+      <span class="section__eyebrow">Parrilla de salida</span>
+      <h2 id="featured-title" class="section__title">Vehículos destacados</h2>
+      <p class="section__lead">
+        Una selección de las joyas que tomarán la salida: deportivos británicos, berlinettas
+        francesas e iconos de la ingeniería española.
+      </p>
+    </header>
+
+    @switch (vehiclesStatus()) {
+      @case ('loading') {
+        <p class="home__status" role="status">Cargando vehículos…</p>
+      }
+      @case ('error') {
+        <p class="alert alert--error" role="alert">No se han podido cargar los vehículos.</p>
+      }
+      @default {
+        <ul class="featured">
+          @for (vehicle of featured(); track vehicle.id) {
+            <li class="featured__item">
+              <app-vehicle-card [vehicle]="vehicle" />
+            </li>
+          }
+        </ul>
+      }
+    }
+
+    <div class="home__more">
+      <a class="button button--ghost" routerLink="/catalogo">Ver el catálogo completo</a>
+    </div>
+  </div>
+</section>
+
+<!-- 3. El evento ------------------------------------------------------------ -->
+<section class="section section--paper" aria-labelledby="about-title">
+  <div class="container about">
+    <div class="about__text">
+      <span class="section__eyebrow">El evento</span>
+      <h2 id="about-title" class="section__title">Precisión, no velocidad</h2>
+      <p class="about__paragraph">
+        La regularidad no premia al más rápido, sino al más exacto: cada equipo debe mantener una
+        velocidad media impuesta a lo largo de los tramos, con controles secretos que miden la
+        desviación al segundo. Piloto, copiloto, cronómetro y road-book.
+      </p>
+      <p class="about__paragraph">
+        En paralelo, la <strong>Concentración</strong> reúne vehículos históricos que no compiten y
+        que podrán contemplarse en la salida y en la llegada, abiertas al público.
+      </p>
+    </div>
+
+    <ul class="about__categories">
+      <li class="about__category">
+        <span class="badge badge--sport">Regularidad Sport</span>
+        <p class="about__category-text">Medias más exigentes para deportivos de prestaciones altas.</p>
+      </li>
+      <li class="about__category">
+        <span class="badge badge--classic">Regularidad Clásica</span>
+        <p class="about__category-text">Medias moderadas para disfrutar de la ruta sin prisas.</p>
+      </li>
+      <li class="about__category">
+        <span class="badge badge--exhibition">Concentración</span>
+        <p class="about__category-text">Exposición sin cronometraje para vehículos de colección.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4. Localización y punto de encuentro ------------------------------------ -->
+<section class="section section--dark" aria-labelledby="location-title">
+  <div class="container location">
+    <header class="location__info">
+      <span class="section__eyebrow">Punto de encuentro</span>
+      <h2 id="location-title" class="section__title">Cómo llegar</h2>
+      @if (event(); as e) {
+        <address class="location__address">
+          <strong class="location__place">{{ e.meetingPoint }}</strong>
+          {{ e.address }}
+        </address>
+        <dl class="location__details">
+          <div class="location__detail">
+            <dt class="location__term">Verificaciones</dt>
+            <dd class="location__desc">desde las 07:30 h</dd>
+          </div>
+          <div class="location__detail">
+            <dt class="location__term">Salida 1.er participante</dt>
+            <dd class="location__desc">09:31 h</dd>
+          </div>
+          <div class="location__detail">
+            <dt class="location__term">Coordenadas</dt>
+            <dd class="location__desc">{{ e.lat }}, {{ e.lng }}</dd>
+          </div>
+        </dl>
+        <a class="button button--inverse" [href]="mapLink()" target="_blank" rel="noopener">
+          Abrir en OpenStreetMap<span class="visually-hidden"> (se abre en una pestaña nueva)</span>
+        </a>
+      }
+    </header>
+
+    <div class="location__map">
+      @if (mapUrl(); as url) {
+        <iframe
+          class="location__iframe"
+          [src]="url"
+          title="Mapa interactivo: punto de encuentro en la explanada del Real Monasterio de El Escorial"
+          loading="lazy"
+        ></iframe>
+      }
+    </div>
+  </div>
+</section>
