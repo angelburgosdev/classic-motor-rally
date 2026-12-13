@@ -1,0 +1,189 @@
+{
+  "event": {
+    "name": "I Rally & Concentración Histórica Classic Motor",
+    "edition": "I Edición",
+    "date": "Sábado, 22 de mayo de 2027",
+    "startDateTime": "2027-05-22T09:31:00+02:00",
+    "meetingPoint": "Explanada del Real Monasterio de El Escorial",
+    "address": "Calle Floridablanca, s/n, 28200 San Lorenzo de El Escorial, Madrid",
+    "lat": 40.5891,
+    "lng": -4.1475,
+    "totalKm": 186,
+    "maxEntries": 60
+  },
+  "activities": [
+    {
+      "id": "a1",
+      "time": "07:30",
+      "title": "Apertura del parque cerrado y verificaciones",
+      "description": "Verificación administrativa (documentación, seguro y licencias) y técnica de los vehículos. Entrega de dorsales, road-book y sonda de cronometraje.",
+      "place": "Explanada del Real Monasterio",
+      "type": "admin"
+    },
+    {
+      "id": "a2",
+      "time": "08:45",
+      "title": "Briefing obligatorio de pilotos y copilotos",
+      "description": "Explicación del reglamento de regularidad, medias impuestas, controles secretos y normas de seguridad.",
+      "place": "Salón de actos — Casa de Cultura",
+      "type": "admin"
+    },
+    {
+      "id": "a3",
+      "time": "09:31",
+      "title": "Salida del primer participante",
+      "description": "Salidas cada minuto desde el podio en orden de dorsal. Exposición de la Concentración abierta al público.",
+      "place": "Podio de salida — Explanada del Monasterio",
+      "type": "ceremony"
+    },
+    {
+      "id": "a4",
+      "time": "10:15",
+      "title": "Tramo de Regularidad 1 · Puerto de Navacerrada",
+      "description": "Primer tramo cronometrado con media impuesta de 48 km/h en subida.",
+      "place": "M-601 / M-600",
+      "type": "stage"
+    },
+    {
+      "id": "a5",
+      "time": "11:30",
+      "title": "Reagrupamiento y café en Rascafría",
+      "description": "Parada de 45 minutos junto al Monasterio de El Paular. Zona de asistencia y avituallamiento.",
+      "place": "Rascafría",
+      "type": "social"
+    },
+    {
+      "id": "a6",
+      "time": "12:30",
+      "title": "Tramo de Regularidad 2 · Puerto de la Morcuera",
+      "description": "El tramo reina: curvas enlazadas y cambios de media sorpresa con dos controles secretos.",
+      "place": "M-611",
+      "type": "stage"
+    },
+    {
+      "id": "a7",
+      "time": "14:00",
+      "title": "Comida de hermandad",
+      "description": "Menú castellano para participantes y acompañantes con exposición de los vehículos en el patio.",
+      "place": "Miraflores de la Sierra",
+      "type": "social"
+    },
+    {
+      "id": "a8",
+      "time": "16:15",
+      "title": "Tramo de Regularidad 3 · Puerto de Canencia",
+      "description": "Último tramo cronometrado, con media impuesta de 45 km/h.",
+      "place": "M-629",
+      "type": "stage"
+    },
+    {
+      "id": "a9",
+      "time": "18:00",
+      "title": "Llegada y Concentración final",
+      "description": "Exposición de todos los vehículos ante el Castillo de los Mendoza, abierta al público.",
+      "place": "Castillo de Manzanares el Real",
+      "type": "ceremony"
+    },
+    {
+      "id": "a10",
+      "time": "19:30",
+      "title": "Entrega de trofeos",
+      "description": "Premios a los tres primeros clasificados de cada categoría y premio especial a la Elegancia.",
+      "place": "Castillo de Manzanares el Real",
+      "type": "ceremony"
+    }
+  ],
+  "stages": [
+    {
+      "id": "s0",
+      "order": 0,
+      "name": "Salida",
+      "from": "Parque cerrado",
+      "to": "San Lorenzo de El Escorial",
+      "km": 0,
+      "avgSpeed": null,
+      "type": "link",
+      "description": "Podio de salida frente al Real Monasterio. Control horario 0.",
+      "x": 90,
+      "y": 400
+    },
+    {
+      "id": "s1",
+      "order": 1,
+      "name": "Enlace 1",
+      "from": "San Lorenzo de El Escorial",
+      "to": "Guadarrama",
+      "km": 18,
+      "avgSpeed": null,
+      "type": "link",
+      "description": "Enlace por la M-600 bordeando el embalse. Ritmo libre respetando el Código de Circulación.",
+      "x": 210,
+      "y": 330
+    },
+    {
+      "id": "s2",
+      "order": 2,
+      "name": "TR1 · Navacerrada",
+      "from": "Guadarrama",
+      "to": "Puerto de Navacerrada",
+      "km": 22,
+      "avgSpeed": 48,
+      "type": "regularity",
+      "description": "Subida al puerto (1.858 m) con media impuesta de 48 km/h. Dos controles secretos.",
+      "x": 330,
+      "y": 220
+    },
+    {
+      "id": "s3",
+      "order": 3,
+      "name": "Enlace 2",
+      "from": "Puerto de Navacerrada",
+      "to": "Rascafría",
+      "km": 28,
+      "avgSpeed": null,
+      "type": "link",
+      "description": "Descenso por el valle del Lozoya hasta el reagrupamiento.",
+      "x": 470,
+      "y": 110
+    },
+    {
+      "id": "s4",
+      "order": 4,
+      "name": "TR2 · Morcuera",
+      "from": "Rascafría",
+      "to": "Miraflores de la Sierra",
+      "km": 31,
+      "avgSpeed": 46,
+      "type": "regularity",
+      "description": "Tramo reina por el Puerto de la Morcuera (1.796 m) con cambios de media sorpresa.",
+      "x": 600,
+      "y": 190
+    },
+    {
+      "id": "s5",
+      "order": 5,
+      "name": "TR3 · Canencia",
+      "from": "Miraflores de la Sierra",
+      "to": "Canencia",
+      "km": 37,
+      "avgSpeed": 45,
+      "type": "regularity",
+      "description": "Bucle por el Puerto de Canencia entre pinares. Último tramo cronometrado.",
+      "x": 720,
+      "y": 300
+    },
+    {
+      "id": "s6",
+      "order": 6,
+      "name": "Enlace final · Llegada",
+      "from": "Canencia",
+      "to": "Manzanares el Real",
+      "km": 50,
+      "avgSpeed": null,
+      "type": "link",
+      "description": "Enlace final hasta la meta ante el Castillo de los Mendoza.",
+      "x": 560,
+      "y": 420
+    }
+  ]
+}

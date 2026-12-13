@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" role="img" aria-labelledby="t">
+<title id="t">Ilustración lateral de un Ford Escort RS1600 de 1972 blanco con franjas azules</title>
+<defs>
+<linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f3ed"/><stop offset=".55" stop-color="#f2efe8"/><stop offset="1" stop-color="#9d9b96"/></linearGradient>
+<linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c9ced3"/><stop offset="1" stop-color="#7c8389"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe0e6"/><stop offset="1" stop-color="#5d7680"/></linearGradient>
+<clipPath id="body-ford-escort-rs1600-1972"><path d="M22,142 L23,118 Q27,108 50,106 L134,103 L164,70 L272,70 L302,102 L360,105 Q379,108 381,121 L381,142 L333,142 A33,33 0 0 0 267,142 L128,142 A33,33 0 0 0 62,142 Z"/></clipPath>
+</defs>
+<ellipse cx="200" cy="174" rx="178" ry="9" fill="#1f1b16" opacity=".18"/>
+<path d="M22,142 L23,118 Q27,108 50,106 L134,103 L164,70 L272,70 L302,102 L360,105 Q379,108 381,121 L381,142 L333,142 A33,33 0 0 0 267,142 L128,142 A33,33 0 0 0 62,142 Z" fill="url(#paint)" stroke="#9d9b96" stroke-width="1.5"/>
+<path d="M30,115 L375,113" stroke="#1f4fa0" stroke-width="7" transform="translate(0,9)" clip-path="url(#body-ford-escort-rs1600-1972)"/>
+<path d="M171,101 L187,78 L226,78 L226,101 Z M234,101 L234,78 L266,78 L289,101 Z" fill="url(#glass)" stroke="#2b2b2b" stroke-width="1.2"/>
+
+<path d="M30,115 L375,113" stroke="url(#chrome)" stroke-width="2.2" fill="none"/>
+<path d="M168,104 L172,138 M230,103 L230,138 M296,104 L292,138" stroke="#9d9b96" stroke-width="1.2" fill="none"/>
+<ellipse cx="32" cy="120" rx="7" ry="9" fill="#fff7d6" stroke="#7c8389" stroke-width="2"/>
+<rect x="14" y="132" width="34" height="6" rx="3" fill="url(#chrome)"/>
+<rect x="360" y="132" width="26" height="6" rx="3" fill="url(#chrome)"/>
+<rect x="372" y="116" width="8" height="8" rx="2" fill="#a3172a"/>
+<circle cx="345" cy="124" r="11" fill="#f6f1e7" stroke="#1f1b16" stroke-width="1"/>
+<text x="345" y="128" font-family="Georgia, serif" font-size="11" font-weight="700" text-anchor="middle" fill="#1f1b16">14</text>
+<circle cx="95" cy="146" r="27" fill="#1b1916"/><circle cx="95" cy="146" r="18" fill="url(#chrome)"/><line x1="95" y1="146" x2="95" y2="130" stroke="#7c8389" stroke-width="1.2"/><line x1="95" y1="146" x2="109" y2="138" stroke="#7c8389" stroke-width="1.2"/><line x1="95" y1="146" x2="109" y2="154" stroke="#7c8389" stroke-width="1.2"/><line x1="95" y1="146" x2="95" y2="162" stroke="#7c8389" stroke-width="1.2"/><line x1="95" y1="146" x2="81" y2="154" stroke="#7c8389" stroke-width="1.2"/><line x1="95" y1="146" x2="81" y2="138" stroke="#7c8389" stroke-width="1.2"/><circle cx="95" cy="146" r="5" fill="#eceff1" stroke="#7c8389"/><circle cx="300" cy="146" r="27" fill="#1b1916"/><circle cx="300" cy="146" r="18" fill="url(#chrome)"/><line x1="300" y1="146" x2="300" y2="130" stroke="#7c8389" stroke-width="1.2"/><line x1="300" y1="146" x2="314" y2="138" stroke="#7c8389" stroke-width="1.2"/><line x1="300" y1="146" x2="314" y2="154" stroke="#7c8389" stroke-width="1.2"/><line x1="300" y1="146" x2="300" y2="162" stroke="#7c8389" stroke-width="1.2"/><line x1="300" y1="146" x2="286" y2="154" stroke="#7c8389" stroke-width="1.2"/><line x1="300" y1="146" x2="286" y2="138" stroke="#7c8389" stroke-width="1.2"/><circle cx="300" cy="146" r="5" fill="#eceff1" stroke="#7c8389"/>
+</svg>

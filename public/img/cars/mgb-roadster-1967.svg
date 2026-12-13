@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" role="img" aria-labelledby="t">
+<title id="t">Ilustración lateral de un MGB Roadster de 1967 en rojo con paragolpes cromados</title>
+<defs>
+<linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b65459"/><stop offset=".55" stop-color="#9e1b22"/><stop offset="1" stop-color="#661116"/></linearGradient>
+<linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c9ced3"/><stop offset="1" stop-color="#7c8389"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe0e6"/><stop offset="1" stop-color="#5d7680"/></linearGradient>
+<clipPath id="body-mgb-roadster-1967"><path d="M22,142 Q18,121 42,115 L120,106 Q170,100 212,99 L232,99 Q300,96 352,104 Q380,110 382,128 L382,142 L333,142 A33,33 0 0 0 267,142 L128,142 A33,33 0 0 0 62,142 Z"/></clipPath>
+</defs>
+<ellipse cx="200" cy="174" rx="178" ry="9" fill="#1f1b16" opacity=".18"/>
+<path d="M22,142 Q18,121 42,115 L120,106 Q170,100 212,99 L232,99 Q300,96 352,104 Q380,110 382,128 L382,142 L333,142 A33,33 0 0 0 267,142 L128,142 A33,33 0 0 0 62,142 Z" fill="url(#paint)" stroke="#661116" stroke-width="1.5"/>
+
+<path d="M206,99 L224,76 L229,76 L222,99 Z" fill="url(#glass)" stroke="#2b2b2b" stroke-width="1.2"/>
+<path d="M248,99 Q252,82 266,84 Q274,86 272,99 Z" fill="#3b2a1e"/>
+<path d="M42,117 L350,108" stroke="url(#chrome)" stroke-width="2.2" fill="none"/>
+<path d="M200,104 L200,138" stroke="#661116" stroke-width="1.2" fill="none"/>
+<ellipse cx="36" cy="121" rx="7" ry="9" fill="#fff7d6" stroke="#7c8389" stroke-width="2"/>
+<rect x="18" y="132" width="34" height="6" rx="3" fill="url(#chrome)"/>
+<rect x="360" y="132" width="26" height="6" rx="3" fill="url(#chrome)"/>
+<rect x="372" y="116" width="8" height="8" rx="2" fill="#a3172a"/>
+<circle cx="345" cy="124" r="11" fill="#f6f1e7" stroke="#1f1b16" stroke-width="1"/>
+<text x="345" y="128" font-family="Georgia, serif" font-size="11" font-weight="700" text-anchor="middle" fill="#1f1b16">33</text>
+<circle cx="95" cy="146" r="27" fill="#1b1916"/><circle cx="95" cy="146" r="18" fill="url(#chrome)"/><line x1="95" y1="146" x2="95" y2="130" stroke="#7c8389" stroke-width="1.2"/><line x1="95" y1="146" x2="109" y2="138" stroke="#7c8389" stroke-width="1.2"/><line x1="95" y1="146" x2="109" y2="154" stroke="#7c8389" stroke-width="1.2"/><line x1="95" y1="146" x2="95" y2="162" stroke="#7c8389" stroke-width="1.2"/><line x1="95" y1="146" x2="81" y2="154" stroke="#7c8389" stroke-width="1.2"/><line x1="95" y1="146" x2="81" y2="138" stroke="#7c8389" stroke-width="1.2"/><circle cx="95" cy="146" r="5" fill="#eceff1" stroke="#7c8389"/><circle cx="300" cy="146" r="27" fill="#1b1916"/><circle cx="300" cy="146" r="18" fill="url(#chrome)"/><line x1="300" y1="146" x2="300" y2="130" stroke="#7c8389" stroke-width="1.2"/><line x1="300" y1="146" x2="314" y2="138" stroke="#7c8389" stroke-width="1.2"/><line x1="300" y1="146" x2="314" y2="154" stroke="#7c8389" stroke-width="1.2"/><line x1="300" y1="146" x2="300" y2="162" stroke="#7c8389" stroke-width="1.2"/><line x1="300" y1="146" x2="286" y2="154" stroke="#7c8389" stroke-width="1.2"/><line x1="300" y1="146" x2="286" y2="138" stroke="#7c8389" stroke-width="1.2"/><circle cx="300" cy="146" r="5" fill="#eceff1" stroke="#7c8389"/>
+</svg>
