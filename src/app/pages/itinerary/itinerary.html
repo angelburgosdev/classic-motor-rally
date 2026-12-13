@@ -1,0 +1,173 @@
+<section class="page-intro" aria-labelledby="itinerary-title">
+  <div class="container">
+    <span class="page-intro__eyebrow">Programa oficial</span>
+    <h1 id="itinerary-title" class="page-intro__title">Itinerario y programa</h1>
+    @if (event(); as e) {
+      <p class="page-intro__lead">
+        {{ e.date }} · {{ e.totalKm }} km por la Sierra de Guadarrama, con tres tramos de
+        regularidad cronometrados y llegada ante el Castillo de Manzanares el Real.
+      </p>
+    }
+  </div>
+</section>
+
+<!-- Mapa de etapas ------------------------------------------------------------------ -->
+<section class="section" aria-labelledby="route-title">
+  <div class="container">
+    <header class="section__header">
+      <span class="section__eyebrow">La ruta</span>
+      <h2 id="route-title" class="section__title">Mapa de etapas</h2>
+      <p class="section__lead">Selecciona una etapa en el mapa o en la lista para ver su detalle.</p>
+    </header>
+
+    <div class="route">
+      <figure class="route__map">
+        <svg
+          class="route__svg"
+          viewBox="0 0 800 500"
+          role="img"
+          aria-labelledby="route-svg-title route-svg-desc"
+        >
+          <title id="route-svg-title">Mapa esquemático de la ruta del rally</title>
+          <desc id="route-svg-desc">
+            Recorrido desde San Lorenzo de El Escorial por los puertos de Navacerrada, Morcuera y
+            Canencia hasta Manzanares el Real.
+          </desc>
+
+          <!-- Relieve decorativo -->
+          <g class="route__terrain" aria-hidden="true">
+            <ellipse cx="400" cy="200" rx="330" ry="150" />
+            <ellipse cx="400" cy="200" rx="250" ry="105" />
+            <ellipse cx="420" cy="190" rx="160" ry="65" />
+            <path class="route__peak" d="M310 170 l22 -40 l22 40 Z" />
+            <path class="route__peak" d="M560 150 l18 -34 l18 34 Z" />
+            <path class="route__peak" d="M680 250 l16 -30 l16 30 Z" />
+            <path class="route__reservoir" d="M120 300 q40 -30 80 0 q-40 25 -80 0Z" />
+          </g>
+
+          <!-- Trazado -->
+          @for (segment of segments(); track segment.id) {
+            <path
+              class="route__segment"
+              [class.route__segment--regularity]="segment.type === 'regularity'"
+              [class.route__segment--active]="segment.id === selectedId()"
+              [attr.d]="segment.path"
+            />
+          }
+
+          <!-- Hitos (clic con ratón; con teclado se usa la lista accesible) -->
+          @for (stage of stages(); track stage.id) {
+            <g
+              class="route__marker"
+              [class.route__marker--active]="stage.id === selectedId()"
+              (click)="selectStage(stage.id)"
+            >
+              <circle class="route__dot" [attr.cx]="stage.x" [attr.cy]="stage.y" r="14" />
+              <text class="route__number" [attr.x]="stage.x" [attr.y]="stage.y + 5">
+                {{ stage.order }}
+              </text>
+              <text class="route__label" [attr.x]="stage.x" [attr.y]="stage.y + 34">
+                {{ stage.to }}
+              </text>
+            </g>
+          }
+        </svg>
+        <figcaption class="route__legend">
+          <span class="route__key route__key--regularity">Tramo de regularidad</span>
+          <span class="route__key route__key--link">Enlace</span>
+        </figcaption>
+      </figure>
+
+      <div class="route__side">
+        <ol class="stage-list" aria-label="Etapas de la ruta">
+          @for (stage of stages(); track stage.id) {
+            <li class="stage-list__item">
+              <button
+                type="button"
+                class="stage-list__button"
+                [class.stage-list__button--active]="stage.id === selectedId()"
+                [attr.aria-pressed]="stage.id === selectedId()"
+                (click)="selectStage(stage.id)"
+              >
+                <span class="stage-list__order">{{ stage.order }}</span>
+                <span class="stage-list__name">{{ stage.name }}</span>
+                <span class="stage-list__km">{{ stage.km }} km</span>
+              </button>
+            </li>
+          }
+        </ol>
+
+        @if (selectedStage(); as s) {
+          <article class="stage-card" aria-live="polite">
+            <span
+              class="badge"
+              [class.badge--sport]="s.type === 'regularity'"
+              [class.badge--outline]="s.type === 'link'"
+            >
+              {{ s.type === 'regularity' ? 'Regularidad' : 'Enlace' }}
+            </span>
+            <h3 class="stage-card__title">{{ s.name }}</h3>
+            <p class="stage-card__route">{{ s.from }} → {{ s.to }}</p>
+            <p class="stage-card__text">{{ s.description }}</p>
+            <dl class="stage-card__data">
+              <div class="stage-card__datum">
+                <dt class="stage-card__term">Distancia</dt>
+                <dd class="stage-card__value">{{ s.km }} km</dd>
+              </div>
+              <div class="stage-card__datum">
+                <dt class="stage-card__term">Media impuesta</dt>
+                <dd class="stage-card__value">{{ s.avgSpeed ? s.avgSpeed + ' km/h' : 'Libre' }}</dd>
+              </div>
+              <div class="stage-card__datum">
+                <dt class="stage-card__term">Acumulado</dt>
+                <dd class="stage-card__value">{{ accumulatedKm() }} km</dd>
+              </div>
+            </dl>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Cronograma -------------------------------------------------------------------- -->
+<section class="section section--paper" aria-labelledby="schedule-title">
+  <div class="container">
+    <header class="section__header">
+      <span class="section__eyebrow">Hora a hora</span>
+      <h2 id="schedule-title" class="section__title">Cronograma de la jornada</h2>
+    </header>
+
+    <div class="tabs" role="group" aria-label="Filtrar actividades por tipo">
+      @for (f of activityFilters; track f.value) {
+        <button
+          type="button"
+          class="tabs__tab"
+          [class.tabs__tab--active]="activityFilter() === f.value"
+          [attr.aria-pressed]="activityFilter() === f.value"
+          (click)="activityFilter.set(f.value)"
+        >
+          {{ f.label }}
+        </button>
+      }
+    </div>
+
+    <ol class="schedule">
+      @for (activity of visibleActivities(); track activity.id) {
+        <li class="schedule__item" [class]="'schedule__item--' + activity.type">
+          <time class="schedule__time" [attr.datetime]="activity.time">{{ activity.time }}</time>
+          <article class="schedule__card">
+            <span class="schedule__type">{{ typeLabels[activity.type] }}</span>
+            <h3 class="schedule__title">{{ activity.title }}</h3>
+            <p class="schedule__text">{{ activity.description }}</p>
+            <p class="schedule__place">{{ activity.place }}</p>
+          </article>
+        </li>
+      }
+    </ol>
+
+    <div class="schedule__cta">
+      <a class="button button--secondary" routerLink="/inscripcion">Reserva tu plaza</a>
+    </div>
+  </div>
+</section>
