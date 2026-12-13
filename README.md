@@ -9,8 +9,8 @@ Plataforma web oficial del **I Rally & Concentración Histórica Classic Motor**
 
 | | |
 | --- | --- |
-| **Repositorio público** | https://github.com/angelburgosdev/classic-motor-rally _(pendiente de publicar)_ |
-| **Aplicación en producción** | https://classic-motor-rally.vercel.app _(pendiente de desplegar)_ |
+| **Repositorio público** | https://github.com/angelburgosdev/classic-motor-rally |
+| **Aplicación en producción** | https://classic-motor-rally-jo6c.vercel.app |
 
 ---
 
