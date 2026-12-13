@@ -1,0 +1,36 @@
+// =============================================================================
+// Componente global: .badge (BEM) — etiquetas de categoría / estado
+// =============================================================================
+
+@use 'abstracts' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: space(1);
+  padding: space(1) space(3);
+  @include eyebrow;
+  font-size: 0.6875rem;
+  color: $color-text-inverse;
+  background-color: $color-primary;
+  border-radius: $radius-pill;
+
+  &--sport {
+    background-color: $color-secondary;
+  }
+
+  &--classic {
+    background-color: $color-primary;
+  }
+
+  &--exhibition {
+    color: $color-text;
+    background-color: $color-leather-light;
+  }
+
+  &--outline {
+    color: $color-text;
+    background-color: transparent;
+    border: $border-width solid $color-chrome-dark;
+  }
+}

@@ -1,0 +1,114 @@
+// =============================================================================
+// Componente global: .button (BEM)
+// -----------------------------------------------------------------------------
+// Bloque:       .button
+// Modificadores: --primary --secondary --ghost --inverse --small --block
+// Los modificadores --is-* replican estados (hover/active/focus) para poder
+// mostrarlos "congelados" en la Guía de Estilo.
+// =============================================================================
+
+@use 'abstracts' as *;
+
+@mixin button-hover($bg) {
+  background-color: $bg;
+  transform: translateY(-1px);
+  box-shadow: $shadow-md;
+}
+
+@mixin button-active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: space(2);
+  min-height: 2.75rem; // objetivo táctil ≥ 44px (WCAG 2.5.5)
+  padding: space(3) space(5);
+  font-family: $font-body;
+  font-size: fs('sm');
+  font-weight: fw('semibold');
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: $color-text-inverse;
+  background-color: $color-primary;
+  border: $border-width-strong solid transparent;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition:
+    background-color $transition-fast,
+    color $transition-fast,
+    transform $transition-fast,
+    box-shadow $transition-fast;
+
+  &:hover,
+  &--is-hover {
+    @include button-hover($color-primary-light);
+    color: $color-text-inverse;
+  }
+
+  &:active,
+  &--is-active {
+    @include button-active;
+  }
+
+  &:focus-visible,
+  &--is-focus {
+    @include focus-ring;
+  }
+
+  &:disabled,
+  &--is-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+    pointer-events: none;
+  }
+
+  &--secondary {
+    background-color: $color-secondary;
+  }
+
+  &--secondary:hover,
+  &--secondary.button--is-hover {
+    @include button-hover($color-secondary-dark);
+  }
+
+  &--ghost {
+    color: $color-primary;
+    background-color: transparent;
+    border-color: currentColor;
+  }
+
+  &--ghost:hover,
+  &--ghost.button--is-hover {
+    @include button-hover($color-primary);
+    color: $color-text-inverse;
+  }
+
+  &--inverse {
+    color: $color-primary-dark;
+    background-color: $color-bg;
+  }
+
+  &--inverse:hover,
+  &--inverse.button--is-hover {
+    @include button-hover($color-chrome-light);
+    color: $color-primary-dark;
+  }
+
+  &--small {
+    min-height: 2.25rem;
+    padding: space(2) space(4);
+    font-size: fs('xs');
+  }
+
+  &--block {
+    width: 100%;
+  }
+}

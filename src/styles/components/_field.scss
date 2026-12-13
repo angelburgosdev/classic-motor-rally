@@ -1,0 +1,87 @@
+// =============================================================================
+// Componente global: .field (BEM) — campos de formulario
+// Elementos: __label __control __hint __error __check
+// Modificadores: --invalid --valid --disabled
+// =============================================================================
+
+@use 'abstracts' as *;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: space(1);
+
+  &__label {
+    font-size: fs('sm');
+    font-weight: fw('semibold');
+    color: $color-text;
+  }
+
+  &__required {
+    color: $color-error;
+  }
+
+  &__control {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: space(2) space(3);
+    font-size: fs('base');
+    background-color: $color-white;
+    border: $border-width solid $color-chrome-dark;
+    border-radius: $radius-sm;
+    transition:
+      border-color $transition-fast,
+      box-shadow $transition-fast;
+
+    &:hover {
+      border-color: $color-text-muted;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+      border-color: $color-primary;
+    }
+  }
+
+  &__hint {
+    font-size: fs('xs');
+    color: $color-text-muted;
+  }
+
+  &__error {
+    font-size: fs('xs');
+    font-weight: fw('semibold');
+    color: $color-error;
+  }
+
+  &__check {
+    display: flex;
+    align-items: flex-start;
+    gap: space(2);
+    font-size: fs('sm');
+    cursor: pointer;
+  }
+
+  &__checkbox {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.15rem;
+    accent-color: $color-primary;
+  }
+
+  &--invalid &__control {
+    border-color: $color-error;
+    box-shadow: 0 0 0 1px $color-error;
+  }
+
+  &--valid &__control {
+    border-color: $color-success;
+  }
+
+  &--disabled &__control {
+    background-color: $color-chrome-light;
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+}

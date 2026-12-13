@@ -1,0 +1,116 @@
+// =============================================================================
+// Componentes de layout globales: .container, .section, .skip-link, .alert
+// =============================================================================
+
+@use 'abstracts' as *;
+
+.container {
+  @include container;
+}
+
+.section {
+  padding-block: space(7);
+
+  @include mq(tablet) {
+    padding-block: space(8);
+  }
+
+  @include mq(desktop) {
+    padding-block: space(9);
+  }
+
+  &--dark {
+    color: $color-text-inverse;
+    background-color: $color-primary-dark;
+  }
+
+  &--paper {
+    background-color: $color-surface;
+  }
+
+  &__header {
+    max-width: 46rem;
+    margin-bottom: space(6);
+  }
+
+  &__eyebrow {
+    @include eyebrow;
+    display: block;
+    margin-bottom: space(2);
+    color: $color-secondary;
+  }
+
+  &__title {
+    @include heading('xl');
+
+    @include mq(tablet) {
+      font-size: fs('2xl');
+    }
+  }
+
+  &__lead {
+    margin-top: space(3);
+    color: $color-text-muted;
+  }
+
+  &--dark &__eyebrow {
+    color: $color-accent;
+  }
+
+  &--dark &__lead {
+    color: $color-chrome;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  top: space(2);
+  left: space(2);
+  z-index: $z-overlay;
+  padding: space(2) space(4);
+  color: $color-text-inverse;
+  background-color: $color-secondary;
+  border-radius: $radius-sm;
+  transform: translateY(-200%);
+  transition: transform $transition-fast;
+
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
+.alert {
+  display: flex;
+  gap: space(3);
+  padding: space(4);
+  font-size: fs('sm');
+  border-left: 4px solid currentColor;
+  border-radius: $radius-sm;
+
+  &--success {
+    color: $color-success;
+    background-color: rgba($color-success, 0.08);
+  }
+
+  &--error {
+    color: $color-error;
+    background-color: rgba($color-error, 0.08);
+  }
+
+  &--info {
+    color: $color-primary;
+    background-color: rgba($color-primary, 0.08);
+  }
+
+  &__body {
+    color: $color-text;
+  }
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+.chrome-rule {
+  @include chrome-rule;
+}

@@ -1,0 +1,39 @@
+// =============================================================================
+// Componente global: .page-intro (BEM) — cabecera de las páginas interiores
+// =============================================================================
+
+@use 'abstracts' as *;
+
+.page-intro {
+  padding-block: space(7) space(6);
+  color: $color-text-inverse;
+  background:
+    linear-gradient(120deg, rgba($color-text, 0.55), transparent 70%),
+    $color-primary;
+  border-bottom: 3px solid $color-accent;
+
+  @include mq(tablet) {
+    padding-block: space(8) space(7);
+  }
+
+  &__title {
+    @include heading('2xl');
+
+    @include mq(desktop) {
+      font-size: fs('3xl');
+    }
+  }
+
+  &__lead {
+    max-width: 44rem;
+    margin-top: space(3);
+    color: $color-chrome-light;
+  }
+
+  &__eyebrow {
+    @include eyebrow;
+    display: block;
+    margin-bottom: space(2);
+    color: $color-accent;
+  }
+}
