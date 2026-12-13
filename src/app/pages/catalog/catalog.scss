@@ -1,0 +1,130 @@
+@use 'abstracts' as *;
+
+// Bloque: catalog --------------------------------------------------------------
+.catalog {
+  &__layout {
+    display: grid;
+    gap: space(6);
+
+    @include mq(desktop) {
+      grid-template-columns: 20rem 1fr;
+      align-items: start;
+    }
+  }
+
+  &__count {
+    min-height: 1.6em;
+    margin-bottom: space(4);
+    color: $color-text-muted;
+  }
+
+  &__grid {
+    display: grid;
+    gap: space(5);
+    padding: 0;
+    list-style: none;
+
+    @include mq(tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mq(desktop) {
+      gap: space(6);
+    }
+  }
+
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: space(3);
+    padding: space(6);
+    color: $color-text-muted;
+    @include surface;
+
+    @include mq(tablet) {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+// Bloque: filters ----------------------------------------------------------------
+.filters {
+  display: block;
+
+  @include mq(desktop) {
+    position: sticky;
+    top: calc(#{$header-height} + #{space(4)});
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: space(5);
+    padding: space(5);
+    @include surface;
+  }
+
+  &__title {
+    font-size: fs('lg');
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: space(2);
+    padding: 0;
+    border: 0;
+  }
+
+  &__row {
+    display: grid;
+    gap: space(4);
+
+    @include mq(tablet) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}
+
+// Bloque: chips (botones de filtro con estado) ------------------------------------
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2);
+
+  &__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: space(2);
+    min-height: 2.5rem;
+    padding: space(1) space(3);
+    font-size: fs('sm');
+    font-weight: fw('semibold');
+    color: $color-primary;
+    background-color: $color-white;
+    border: $border-width solid $color-chrome-dark;
+    border-radius: $radius-pill;
+    transition:
+      background-color $transition-fast,
+      color $transition-fast;
+  }
+
+  &__chip:hover {
+    border-color: $color-primary;
+    background-color: $color-chrome-light;
+  }
+
+  &__chip--active,
+  &__chip--active:hover {
+    color: $color-text-inverse;
+    background-color: $color-primary;
+    border-color: $color-primary;
+  }
+
+  &__count {
+    @include mono;
+    font-size: fs('xs');
+    opacity: 0.8;
+  }
+}

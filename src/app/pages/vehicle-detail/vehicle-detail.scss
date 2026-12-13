@@ -1,0 +1,280 @@
+@use 'abstracts' as *;
+
+// Bloque: detail -----------------------------------------------------------------
+.detail {
+  padding-bottom: space(8);
+
+  &__status,
+  &__missing {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: space(4);
+    padding-block: space(8);
+  }
+
+  &__hero {
+    color: $color-text-inverse;
+    background:
+      radial-gradient(ellipse at 75% 70%, rgba($color-leather-light, 0.25), transparent 60%),
+      $color-primary-dark;
+    border-bottom: 3px solid $color-accent;
+  }
+
+  &__hero-inner {
+    @include container;
+    display: grid;
+    gap: space(5);
+    padding-block: space(5) space(6);
+
+    @include mq(tablet) {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+  }
+
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: space(3);
+  }
+
+  &__title {
+    @include heading('2xl');
+
+    @include mq(desktop) {
+      font-size: fs('3xl');
+    }
+  }
+
+  &__model {
+    display: block;
+    font-family: $font-body;
+    font-size: fs('lg');
+    font-weight: fw('regular');
+    color: $color-chrome;
+  }
+
+  &__summary {
+    max-width: 36rem;
+    color: $color-chrome-light;
+  }
+
+  &__figure {
+    margin: 0;
+
+    @include mq(tablet) {
+      grid-row: 2;
+      grid-column: 2;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.35));
+  }
+
+  &__caption {
+    margin-top: space(2);
+    @include mono;
+    font-size: fs('xs');
+    text-align: center;
+    color: $color-chrome;
+  }
+
+  &__body {
+    @include container;
+    display: grid;
+    gap: space(5);
+    margin-top: space(6);
+
+    @include mq(tablet) {
+      grid-template-columns: 1.2fr 1fr;
+      align-items: start;
+    }
+  }
+
+  &__aside {
+    display: flex;
+    flex-direction: column;
+    gap: space(5);
+  }
+
+  &__panel {
+    padding: space(5);
+    @include surface;
+  }
+
+  &__panel-title {
+    margin-bottom: space(4);
+    font-size: fs('lg');
+  }
+}
+
+// Bloque: breadcrumb ---------------------------------------------------------------
+.breadcrumb {
+  @include mq(tablet) {
+    grid-column: 1 / -1;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(2);
+    padding: 0;
+    font-size: fs('sm');
+    list-style: none;
+    color: $color-chrome;
+  }
+
+  &__item + &__item::before {
+    content: '/';
+    margin-right: space(2);
+    color: $color-chrome-dark;
+  }
+
+  &__link {
+    color: $color-chrome-light;
+  }
+
+  &__link:hover {
+    color: $color-accent;
+  }
+}
+
+// Bloque: spec-table ---------------------------------------------------------------
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  &__row {
+    border-bottom: $border-width solid $color-border;
+  }
+
+  &__row:nth-child(even) {
+    background-color: rgba($color-leather-light, 0.12);
+  }
+
+  &__key {
+    padding: space(2) space(3) space(2) 0;
+    font-size: fs('sm');
+    font-weight: fw('semibold');
+    text-align: left;
+    vertical-align: top;
+    color: $color-text-muted;
+  }
+
+  &__value {
+    padding: space(2) 0;
+    @include mono;
+    font-size: fs('sm');
+    text-align: right;
+  }
+}
+
+// Bloque: crew ---------------------------------------------------------------------
+.crew {
+  display: grid;
+  gap: space(3);
+
+  &__role {
+    @include eyebrow;
+    color: $color-secondary;
+  }
+
+  &__name {
+    margin: 0;
+    font-family: $font-display;
+    font-size: fs('md');
+  }
+}
+
+// Bloque: history (línea temporal) ---------------------------------------------------
+.history {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: space(4);
+  padding: 0 0 0 space(5);
+  list-style: none;
+  border-left: 2px solid $color-chrome;
+
+  &__item {
+    position: relative;
+  }
+
+  &__item::before {
+    content: '';
+    position: absolute;
+    top: 0.45em;
+    left: calc(-1 * #{space(5)} - 7px);
+    width: 12px;
+    height: 12px;
+    background-color: $color-accent;
+    border: 2px solid $color-surface;
+    border-radius: 50%;
+  }
+
+  &__year {
+    @include mono;
+    font-weight: fw('semibold');
+    color: $color-secondary;
+  }
+
+  &__event {
+    font-size: fs('sm');
+  }
+}
+
+// Bloque: pager ----------------------------------------------------------------------
+.pager {
+  @include container;
+  display: grid;
+  gap: space(4);
+  margin-top: space(7);
+
+  @include mq(tablet) {
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+
+  &__link {
+    display: flex;
+    flex-direction: column;
+    padding: space(3) space(4);
+    text-decoration: none;
+    @include surface;
+  }
+
+  &__link:hover {
+    border-color: $color-primary;
+  }
+
+  &__link--next {
+    text-align: right;
+
+    @include mq(tablet) {
+      grid-column: 3;
+    }
+  }
+
+  &__label {
+    @include eyebrow;
+    color: $color-text-muted;
+  }
+
+  &__name {
+    font-weight: fw('semibold');
+  }
+
+  &__back {
+    justify-self: center;
+
+    @include mq(tablet) {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+}

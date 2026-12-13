@@ -1,0 +1,147 @@
+@if (status() === 'loading') {
+  <div class="detail">
+    <p class="container detail__status" role="status">Cargando ficha…</p>
+  </div>
+} @else if (vehicle(); as v) {
+  <article class="detail" aria-labelledby="detail-title">
+    <header class="detail__hero">
+      <div class="detail__hero-inner">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <ol class="breadcrumb__list">
+            <li class="breadcrumb__item"><a class="breadcrumb__link" routerLink="/">Inicio</a></li>
+            <li class="breadcrumb__item">
+              <a class="breadcrumb__link" routerLink="/catalogo">Catálogo</a>
+            </li>
+            <li class="breadcrumb__item" aria-current="page">{{ v.brand }} {{ v.model }}</li>
+          </ol>
+        </nav>
+
+        <div class="detail__heading">
+          <span class="badge" [class]="'badge--' + v.category">{{ categoryLabel() }}</span>
+          <h1 id="detail-title" class="detail__title">
+            {{ v.brand }} <span class="detail__model">{{ v.model }}</span>
+          </h1>
+          <p class="detail__summary">{{ v.summary }}</p>
+        </div>
+
+        <figure class="detail__figure">
+          <img
+            class="detail__image"
+            [src]="v.image"
+            [alt]="v.imageAlt"
+            width="400"
+            height="200"
+          />
+          <figcaption class="detail__caption">
+            Dorsal <strong>#{{ v.dorsal }}</strong> · {{ v.color }}
+          </figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <div class="detail__body">
+      <section class="detail__panel" aria-labelledby="specs-title">
+        <h2 id="specs-title" class="detail__panel-title">Ficha técnica</h2>
+        <table class="spec-table">
+          <caption class="visually-hidden">
+            Especificaciones técnicas del {{ v.brand }} {{ v.model }}
+          </caption>
+          <tbody>
+            <tr class="spec-table__row">
+              <th class="spec-table__key" scope="row">Año</th>
+              <td class="spec-table__value">{{ v.year }}</td>
+            </tr>
+            <tr class="spec-table__row">
+              <th class="spec-table__key" scope="row">Categoría</th>
+              <td class="spec-table__value">{{ categoryLabel() }}</td>
+            </tr>
+            <tr class="spec-table__row">
+              <th class="spec-table__key" scope="row">Carrocería</th>
+              <td class="spec-table__value">{{ bodyLabel() }}</td>
+            </tr>
+            <tr class="spec-table__row">
+              <th class="spec-table__key" scope="row">País de origen</th>
+              <td class="spec-table__value">{{ v.country }}</td>
+            </tr>
+            <tr class="spec-table__row">
+              <th class="spec-table__key" scope="row">Motor</th>
+              <td class="spec-table__value">{{ v.engine }}</td>
+            </tr>
+            <tr class="spec-table__row">
+              <th class="spec-table__key" scope="row">Cilindrada</th>
+              <td class="spec-table__value">{{ v.displacement | number: '1.0-0' }} cc</td>
+            </tr>
+            <tr class="spec-table__row">
+              <th class="spec-table__key" scope="row">Potencia</th>
+              <td class="spec-table__value">{{ v.power }} CV</td>
+            </tr>
+            <tr class="spec-table__row">
+              <th class="spec-table__key" scope="row">Velocidad máxima</th>
+              <td class="spec-table__value">{{ v.topSpeed }} km/h</td>
+            </tr>
+            <tr class="spec-table__row">
+              <th class="spec-table__key" scope="row">Peso</th>
+              <td class="spec-table__value">{{ v.weight | number: '1.0-0' }} kg</td>
+            </tr>
+            <tr class="spec-table__row">
+              <th class="spec-table__key" scope="row">Relación peso/potencia</th>
+              <td class="spec-table__value">{{ weightToPower() | number: '1.1-1' }} kg/CV</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="detail__aside">
+        <section class="detail__panel" aria-labelledby="crew-title">
+          <h2 id="crew-title" class="detail__panel-title">Equipo</h2>
+          <dl class="crew">
+            <div class="crew__member">
+              <dt class="crew__role">Piloto</dt>
+              <dd class="crew__name">{{ v.driver }}</dd>
+            </div>
+            <div class="crew__member">
+              <dt class="crew__role">Copiloto</dt>
+              <dd class="crew__name">{{ v.coDriver }}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="detail__panel" aria-labelledby="history-title">
+          <h2 id="history-title" class="detail__panel-title">Historial</h2>
+          <ol class="history">
+            @for (item of v.history; track item.year) {
+              <li class="history__item">
+                <time class="history__year" [attr.datetime]="item.year">{{ item.year }}</time>
+                <p class="history__event">{{ item.event }}</p>
+              </li>
+            }
+          </ol>
+        </section>
+      </div>
+    </div>
+
+    <nav class="pager" aria-label="Otros vehículos">
+      @if (previous(); as p) {
+        <a class="pager__link pager__link--prev" [routerLink]="['/catalogo', p.id]">
+          <span class="pager__label">← Anterior</span>
+          <span class="pager__name">{{ p.brand }} {{ p.model }}</span>
+        </a>
+      }
+      <a class="button button--ghost pager__back" routerLink="/catalogo">Volver al catálogo</a>
+      @if (next(); as n) {
+        <a class="pager__link pager__link--next" [routerLink]="['/catalogo', n.id]">
+          <span class="pager__label">Siguiente →</span>
+          <span class="pager__name">{{ n.brand }} {{ n.model }}</span>
+        </a>
+      }
+    </nav>
+  </article>
+} @else {
+  <section class="detail" aria-labelledby="missing-title">
+    <div class="container detail__missing">
+      <h1 id="missing-title" class="detail__panel-title">Vehículo no encontrado</h1>
+      <p>No existe ningún participante con ese identificador.</p>
+      <a class="button" routerLink="/catalogo">Volver al catálogo</a>
+    </div>
+  </section>
+}

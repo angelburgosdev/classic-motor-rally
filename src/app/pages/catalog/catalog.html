@@ -1,0 +1,120 @@
+<section class="page-intro" aria-labelledby="catalog-title">
+  <div class="container">
+    <span class="page-intro__eyebrow">Parrilla oficial</span>
+    <h1 id="catalog-title" class="page-intro__title">Catálogo de vehículos participantes</h1>
+    <p class="page-intro__lead">
+      Filtra por categoría, década o busca por marca, modelo, país o piloto. Los resultados se
+      actualizan al instante.
+    </p>
+  </div>
+</section>
+
+<section class="section catalog" aria-label="Listado filtrable de vehículos">
+  <div class="container catalog__layout">
+    <!-- Panel de filtros -->
+    <aside class="filters" aria-label="Filtros del catálogo">
+      <form class="filters__form" role="search" (submit)="$event.preventDefault()">
+        <h2 class="filters__title">Filtrar vehículos</h2>
+
+        <div class="field">
+          <label class="field__label" for="search">Buscar</label>
+          <input
+            id="search"
+            class="field__control"
+            type="search"
+            placeholder="Ej.: Alpine, Italia, Ferrándiz…"
+            autocomplete="off"
+            [value]="searchTerm()"
+            (input)="onSearch($event)"
+          />
+        </div>
+
+        <fieldset class="filters__group">
+          <legend class="field__label">Categoría</legend>
+          <div class="chips">
+            @for (option of categories(); track option.value) {
+              <button
+                type="button"
+                class="chips__chip"
+                [class.chips__chip--active]="category() === option.value"
+                [attr.aria-pressed]="category() === option.value"
+                (click)="category.set(option.value)"
+              >
+                {{ option.label }}
+                <span class="chips__count">{{ option.count }}</span>
+              </button>
+            }
+          </div>
+        </fieldset>
+
+        <div class="filters__row">
+          <div class="field">
+            <label class="field__label" for="decade">Década</label>
+            <select id="decade" class="field__control" (change)="onDecade($event)">
+              <option value="all" [selected]="decade() === 'all'">Todas</option>
+              @for (d of decades(); track d) {
+                <option [value]="d" [selected]="decade() === d">Años {{ d % 100 }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="sort">Ordenar por</label>
+            <select id="sort" class="field__control" (change)="onSort($event)">
+              <option value="dorsal" [selected]="sortBy() === 'dorsal'">Dorsal</option>
+              <option value="year-asc" [selected]="sortBy() === 'year-asc'">Más antiguos</option>
+              <option value="year-desc" [selected]="sortBy() === 'year-desc'">Más modernos</option>
+              <option value="power-desc" [selected]="sortBy() === 'power-desc'">Más potentes</option>
+            </select>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="button button--ghost button--small button--block"
+          [disabled]="!hasActiveFilters()"
+          (click)="resetFilters()"
+        >
+          Restablecer filtros
+        </button>
+      </form>
+    </aside>
+
+    <!-- Resultados -->
+    <div class="catalog__results">
+      <p class="catalog__count" role="status" aria-live="polite">
+        @if (status() === 'ready') {
+          <strong>{{ resultCount() }}</strong>
+          {{ resultCount() === 1 ? 'vehículo encontrado' : 'vehículos encontrados' }}
+        }
+      </p>
+
+      @switch (status()) {
+        @case ('loading') {
+          <p class="catalog__empty">Cargando vehículos…</p>
+        }
+        @case ('error') {
+          <p class="alert alert--error" role="alert">
+            No se ha podido cargar el catálogo. Inténtalo de nuevo más tarde.
+          </p>
+        }
+        @default {
+          <ul class="catalog__grid">
+            @for (vehicle of filteredVehicles(); track vehicle.id) {
+              <li class="catalog__item">
+                <app-vehicle-card [vehicle]="vehicle" [headingLevel]="2" />
+              </li>
+            } @empty {
+              <li class="catalog__empty">
+                <p>Ningún vehículo coincide con los filtros seleccionados.</p>
+                <button type="button" class="button button--small" (click)="resetFilters()">
+                  Ver todos los vehículos
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      }
+    </div>
+  </div>
+</section>
