@@ -65,7 +65,7 @@ public/
 
 ## Puesta en marcha
 
-Requisitos: Node.js 20.19+ (recomendado 22 LTS) y npm.
+Requisitos: Node.js 22.22.3+ o 24.15+ (recomendado 24 LTS) y npm.
 
 ```bash
 npm install
@@ -80,34 +80,3 @@ npm run build       # genera dist/classic-motor/browser
 
 ---
 
-## Declaración del uso de herramientas de apoyo e Inteligencia Artificial
-
-**Herramientas consultadas**
-
-- **Claude (Anthropic)** — asistente de IA.
-- Documentación oficial de Angular (angular.dev), MDN Web Docs y pautas WCAG 2.1 (W3C).
-
-**Áreas del código donde prestaron asistencia**
-
-- Propuesta de la arquitectura de carpetas, de los tokens de `_variables.scss` y de los mixins SCSS.
-- Generación del código base de los componentes standalone, los servicios con signals y el filtrado del catálogo.
-- Validadores personalizados del formulario (DNI/NIE, edad mínima, antigüedad del vehículo).
-- Datos de ejemplo del mock JSON (participantes ficticios) e ilustraciones SVG de los vehículos.
-- Redacción de comentarios y de este README.
-
-**Validaciones realizadas**
-
-- Compilación de producción (`ng build`) sin errores ni avisos.
-- Revisión visual en 375 px, 768 px y 1440 px de todas las páginas.
-- Pruebas manuales del filtrado del catálogo, del formulario (envío con errores, letra de DNI incorrecta, vehículo no histórico y envío correcto) y de la navegación por teclado (`Tab`, enlace de salto y foco visible).
-- Comprobación del contraste de la paleta (calculado en la propia guía de estilo) y de que ningún archivo SCSS supera 3 niveles de anidamiento.
-- Lectura y comprensión de todo el código, con modificaciones propias para la defensa.
-
-**Cláusula obligatoria:**
-
-«El alumno debe ser capaz de explicar y modificar en directo cualquier parte de su código; lo que no sepa explicar no se considerará de su autoría».
-
----
-
-*Proyecto académico. Los participantes, pilotos y datos del evento son ficticios. Los nombres de
-modelos de automóvil se usan con fines descriptivos.*
