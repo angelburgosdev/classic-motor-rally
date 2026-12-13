@@ -1,0 +1,48 @@
+<header class="header" (keydown.escape)="closeMenu()">
+  <div class="header__inner">
+    <a class="header__brand" routerLink="/" aria-label="Classic Motor Club — ir al inicio">
+      <app-logo class="header__logo" />
+      <span class="header__brand-text">
+        <span class="header__brand-name">Classic Motor</span>
+        <span class="header__brand-tag">I Rally &amp; Concentración Histórica</span>
+      </span>
+    </a>
+
+    <button
+      class="header__toggle"
+      type="button"
+      aria-controls="menu-principal"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="toggleMenu()"
+    >
+      <span class="header__toggle-bar" aria-hidden="true"></span>
+      <span class="visually-hidden">{{ menuOpen() ? 'Cerrar menú' : 'Abrir menú' }}</span>
+    </button>
+
+    <nav
+      id="menu-principal"
+      class="nav"
+      [class.nav--open]="menuOpen()"
+      aria-label="Navegación principal"
+    >
+      <ul class="nav__list">
+        @for (item of navItems; track item.path) {
+          <li class="nav__item">
+            <a
+              class="nav__link"
+              [routerLink]="item.path"
+              routerLinkActive="nav__link--active"
+              [routerLinkActiveOptions]="{ exact: item.exact }"
+              ariaCurrentWhenActive="page"
+            >
+              {{ item.label }}
+            </a>
+          </li>
+        }
+      </ul>
+      <a class="button button--secondary button--small nav__cta" routerLink="/inscripcion">
+        Inscríbete
+      </a>
+    </nav>
+  </div>
+</header>

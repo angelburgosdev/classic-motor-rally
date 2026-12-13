@@ -1,0 +1,181 @@
+@use 'abstracts' as *;
+
+// Bloque: header -----------------------------------------------------------
+.header {
+  position: sticky;
+  top: 0;
+  z-index: $z-header;
+  color: $color-text-inverse;
+  background-color: $color-primary-dark;
+  border-bottom: 3px solid $color-accent;
+  box-shadow: $shadow-md;
+
+  &__inner {
+    @include container;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: $header-height;
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: space(3);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  &__brand:hover {
+    color: $color-chrome-light;
+  }
+
+  &__logo {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  &__brand-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__brand-name {
+    font-family: $font-display;
+    font-size: fs('md');
+    font-weight: fw('bold');
+    line-height: 1.1;
+  }
+
+  &__brand-tag {
+    display: none;
+    @include eyebrow;
+    font-size: 0.625rem;
+    color: $color-accent;
+
+    @include mq(mobile) {
+      display: block;
+    }
+  }
+
+  &__toggle {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: $border-width solid rgba($color-chrome, 0.4);
+    border-radius: $radius-sm;
+
+    @include mq(tablet) {
+      display: none;
+    }
+  }
+
+  // Icono "hamburguesa" con una sola barra + pseudo-elementos
+  &__toggle-bar,
+  &__toggle-bar::before,
+  &__toggle-bar::after {
+    display: block;
+    width: 1.375rem;
+    height: 2px;
+    background-color: currentColor;
+    transition: transform $transition-fast;
+  }
+
+  &__toggle-bar {
+    position: relative;
+  }
+
+  &__toggle-bar::before,
+  &__toggle-bar::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+
+  &__toggle-bar::before {
+    top: -7px;
+  }
+
+  &__toggle-bar::after {
+    top: 7px;
+  }
+}
+
+// Bloque: nav ----------------------------------------------------------------
+// Móvil: panel desplegable bajo la cabecera. Tablet+: fila horizontal.
+.nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: none;
+  flex-direction: column;
+  gap: space(4);
+  padding: space(4);
+  background-color: $color-primary-dark;
+  border-bottom: 3px solid $color-accent;
+
+  @include mq(tablet) {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  &--open {
+    display: flex;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+
+    @include mq(tablet) {
+      flex-direction: row;
+      gap: space(1);
+    }
+  }
+
+  &__link {
+    display: block;
+    padding: space(3) space(2);
+    font-size: fs('sm');
+    font-weight: fw('semibold');
+    color: $color-chrome-light;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+
+    @include mq(desktop) {
+      padding-inline: space(3);
+      font-size: fs('base');
+    }
+  }
+
+  &__link:hover {
+    color: $color-white;
+    border-bottom-color: rgba($color-accent, 0.6);
+  }
+
+  &__link--active {
+    color: $color-white;
+    border-bottom-color: $color-accent;
+  }
+
+  &__cta {
+    align-self: flex-start;
+
+    @include mq(tablet) {
+      display: none;
+    }
+
+    @include mq(desktop) {
+      display: inline-flex;
+      margin-left: space(4);
+    }
+  }
+}

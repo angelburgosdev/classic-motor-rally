@@ -1,0 +1,40 @@
+<footer class="footer">
+  <hr class="chrome-rule" />
+  <div class="footer__inner">
+    <section class="footer__col footer__col--brand" aria-labelledby="footer-club">
+      <app-logo class="footer__logo" />
+      <h2 id="footer-club" class="footer__title">Classic Motor Club</h2>
+      <p class="footer__text">
+        Asociación sin ánimo de lucro dedicada a la conservación y disfrute del automóvil
+        histórico desde la Sierra de Guadarrama.
+      </p>
+    </section>
+
+    <nav class="footer__col" aria-labelledby="footer-nav">
+      <h2 id="footer-nav" class="footer__title">El evento</h2>
+      <ul class="footer__list">
+        <li><a class="footer__link" routerLink="/catalogo">Vehículos participantes</a></li>
+        <li><a class="footer__link" routerLink="/itinerario">Itinerario y programa</a></li>
+        <li><a class="footer__link" routerLink="/inscripcion">Inscripción</a></li>
+        <li><a class="footer__link" routerLink="/guia-estilo">Guía de estilo</a></li>
+      </ul>
+    </nav>
+
+    <section class="footer__col" aria-labelledby="footer-contact">
+      <h2 id="footer-contact" class="footer__title">Contacto</h2>
+      <address class="footer__address">
+        Secretaría del Rally<br />
+        San Lorenzo de El Escorial (Madrid)<br />
+        <a class="footer__link" href="mailto:secretaria@classicmotorclub.es">
+          secretaria&#64;classicmotorclub.es
+        </a>
+      </address>
+    </section>
+  </div>
+
+  <div class="footer__bottom">
+    <p class="footer__legal">
+      © {{ year }} Classic Motor Club · Proyecto académico DIW — datos y participantes ficticios.
+    </p>
+  </div>
+</footer>
