@@ -1,0 +1,4 @@
+// Punto de entrada de las abstracciones: cada componente hace
+// `@use 'abstracts' as *;` y obtiene tokens + mixins sin generar CSS.
+@forward 'variables';
+@forward 'mixins';

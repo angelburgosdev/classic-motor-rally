@@ -1,0 +1,116 @@
+// =============================================================================
+// _mixins.scss — Funciones y mixins reutilizables
+// =============================================================================
+
+@use 'sass:map';
+@use 'variables' as *;
+
+// --- Acceso a tokens ---------------------------------------------------------
+@function color($name) {
+  @return map.get($colors, $name);
+}
+
+@function space($step) {
+  @return map.get($spacing, '#{$step}');
+}
+
+@function fs($size) {
+  @return map.get($font-sizes, $size);
+}
+
+@function fw($weight) {
+  @return map.get($font-weights, $weight);
+}
+
+// --- Media queries Mobile-First ----------------------------------------------
+// Uso: @include mq(tablet) { ... }  →  @media (min-width: 768px) { ... }
+// Los estilos base (sin media query) son los de móvil; cada breakpoint añade.
+@mixin mq($breakpoint) {
+  $value: map.get($breakpoints, $breakpoint);
+
+  @if not $value {
+    @error 'Breakpoint "#{$breakpoint}" no existe en $breakpoints.';
+  }
+
+  @media (min-width: $value) {
+    @content;
+  }
+}
+
+// --- Contenedor centrado -----------------------------------------------------
+@mixin container {
+  width: 100%;
+  max-width: $container-max;
+  margin-inline: auto;
+  padding-inline: space(4);
+
+  @include mq(tablet) {
+    padding-inline: space(6);
+  }
+
+  @include mq(desktop) {
+    padding-inline: space(7);
+  }
+}
+
+// --- Tipografía ----------------------------------------------------------------
+@mixin heading($size: 'xl') {
+  font-family: $font-display;
+  font-size: fs($size);
+  font-weight: fw('bold');
+  line-height: $line-height-tight;
+  color: inherit;
+}
+
+@mixin eyebrow {
+  font-family: $font-body;
+  font-size: fs('xs');
+  font-weight: fw('semibold');
+  letter-spacing: $letter-spacing-caps;
+  text-transform: uppercase;
+}
+
+@mixin mono {
+  font-family: $font-mono;
+  font-feature-settings: 'tnum' 1;
+}
+
+// --- Foco accesible (WCAG 2.4.7) ---------------------------------------------
+@mixin focus-ring($color: $color-focus) {
+  outline: 3px solid $color;
+  outline-offset: 3px;
+}
+
+// --- Texto solo para lectores de pantalla -------------------------------------
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// --- Detalle cromado (filete metálico) ----------------------------------------
+@mixin chrome-rule {
+  height: 3px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    $color-chrome-dark,
+    $color-chrome-light 35%,
+    $color-chrome 60%,
+    $color-chrome-dark
+  );
+}
+
+// --- Superficie tipo tarjeta --------------------------------------------------
+@mixin surface {
+  background-color: $color-surface;
+  border: $border-width solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-sm;
+}

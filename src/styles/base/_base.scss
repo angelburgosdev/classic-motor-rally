@@ -1,0 +1,57 @@
+// =============================================================================
+// _base.scss — Estilos de documento, tipografía base y foco global
+// =============================================================================
+
+@use 'abstracts' as *;
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: $header-height;
+}
+
+body {
+  min-height: 100vh;
+  font-family: $font-body;
+  font-size: fs('base');
+  line-height: $line-height-base;
+  color: $color-text;
+  background-color: $color-bg;
+  -webkit-font-smoothing: antialiased;
+
+  @include mq(tablet) {
+    font-size: fs('md');
+  }
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: $font-display;
+  line-height: $line-height-tight;
+}
+
+a {
+  color: $color-primary;
+  text-underline-offset: 0.2em;
+  transition: color $transition-fast;
+}
+
+a:hover {
+  color: $color-secondary;
+}
+
+::selection {
+  background-color: $color-accent;
+  color: $color-text;
+}
+
+// Indicador de foco de teclado claro y consistente en TODA la aplicación.
+// Solo aparece al navegar con teclado (no al hacer clic con ratón).
+:focus-visible {
+  @include focus-ring;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}

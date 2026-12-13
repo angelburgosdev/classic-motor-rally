@@ -1,0 +1,37 @@
+// =============================================================================
+// _tokens.scss — Exporta los tokens SCSS como custom properties CSS
+// -----------------------------------------------------------------------------
+// Se generan en bucle desde los mapas de _variables.scss, así la Guía de Estilo
+// lee los valores REALES en tiempo de ejecución (getComputedStyle) y nunca se
+// desincroniza del código.
+// =============================================================================
+
+@use 'abstracts' as *;
+
+:root {
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $font-sizes {
+    --fs-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $spacing {
+    --space-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $breakpoints {
+    --bp-#{$name}: #{$value};
+  }
+
+  --font-display: #{$font-display};
+  --font-body: #{$font-body};
+  --font-mono: #{$font-mono};
+  --radius-sm: #{$radius-sm};
+  --radius-md: #{$radius-md};
+  --radius-lg: #{$radius-lg};
+  --shadow-sm: #{$shadow-sm};
+  --shadow-md: #{$shadow-md};
+  --shadow-lg: #{$shadow-lg};
+}

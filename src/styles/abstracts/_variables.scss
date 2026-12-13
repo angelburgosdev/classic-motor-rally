@@ -1,0 +1,143 @@
+// =============================================================================
+// _variables.scss — Tokens de diseño centralizados
+// -----------------------------------------------------------------------------
+// ÚNICA fuente de verdad de colores, tipografías, espaciados, radios, sombras,
+// transiciones y puntos de ruptura. Ningún componente escribe un valor "a mano":
+// todos consumen estos tokens (directamente en SCSS o a través de las custom
+// properties CSS que genera base/_tokens.scss a partir de estos mapas).
+// =============================================================================
+
+@use 'sass:map';
+
+// -----------------------------------------------------------------------------
+// 1. Paleta cromática
+//    Inspiración: British Racing Green, cuero de tapicería, burdeos, cromados
+//    y el marfil de los relojes de salpicadero.
+// -----------------------------------------------------------------------------
+$colors: (
+  // Marca
+  'racing-green': #0b3d2c,
+  'racing-green-dark': #062a1e,
+  'racing-green-light': #1f5c45,
+  'burgundy': #6b1e2a,
+  'burgundy-dark': #4e131d,
+  'leather': #8a5a33,
+  'leather-light': #c49a6c,
+  'brass': #b8893a,
+  // Metales
+  'chrome': #c9ced3,
+  'chrome-light': #eceff1,
+  'chrome-dark': #7c8389,
+  // Neutros
+  'ivory': #f6f1e7,
+  'paper': #fbf8f2,
+  'ink': #1f1b16,
+  'ink-soft': #4a433a,
+  'white': #ffffff,
+  // Estados (validación y avisos)
+  'success': #2e6b3f,
+  'error': #a32a2a,
+  'warning': #8a6116,
+);
+
+// Atajos semánticos (lo que usan los componentes)
+$color-primary: map.get($colors, 'racing-green');
+$color-primary-dark: map.get($colors, 'racing-green-dark');
+$color-primary-light: map.get($colors, 'racing-green-light');
+$color-secondary: map.get($colors, 'burgundy');
+$color-secondary-dark: map.get($colors, 'burgundy-dark');
+$color-accent: map.get($colors, 'brass');
+$color-leather: map.get($colors, 'leather');
+$color-leather-light: map.get($colors, 'leather-light');
+$color-chrome: map.get($colors, 'chrome');
+$color-chrome-light: map.get($colors, 'chrome-light');
+$color-chrome-dark: map.get($colors, 'chrome-dark');
+$color-bg: map.get($colors, 'ivory');
+$color-surface: map.get($colors, 'paper');
+$color-text: map.get($colors, 'ink');
+$color-text-muted: map.get($colors, 'ink-soft');
+$color-text-inverse: map.get($colors, 'ivory');
+$color-white: map.get($colors, 'white');
+$color-success: map.get($colors, 'success');
+$color-error: map.get($colors, 'error');
+$color-warning: map.get($colors, 'warning');
+$color-border: rgba(map.get($colors, 'ink'), 0.16);
+$color-focus: map.get($colors, 'brass');
+
+// -----------------------------------------------------------------------------
+// 2. Tipografía
+// -----------------------------------------------------------------------------
+$font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+$font-body: 'Source Sans 3', 'Segoe UI', Roboto, Arial, sans-serif;
+$font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+$font-weights: (
+  'regular': 400,
+  'semibold': 600,
+  'bold': 700,
+);
+
+// Escala modular (ratio ~1.25, "major third") expresada en rem
+$font-sizes: (
+  'xs': 0.75rem,
+  'sm': 0.875rem,
+  'base': 1rem,
+  'md': 1.125rem,
+  'lg': 1.375rem,
+  'xl': 1.75rem,
+  '2xl': 2.25rem,
+  '3xl': 3rem,
+  '4xl': 4rem,
+);
+
+$line-height-tight: 1.15;
+$line-height-base: 1.6;
+$letter-spacing-caps: 0.14em;
+
+// -----------------------------------------------------------------------------
+// 3. Espaciados (escala de 4px)
+// -----------------------------------------------------------------------------
+$spacing: (
+  '0': 0,
+  '1': 0.25rem,
+  '2': 0.5rem,
+  '3': 0.75rem,
+  '4': 1rem,
+  '5': 1.5rem,
+  '6': 2rem,
+  '7': 3rem,
+  '8': 4rem,
+  '9': 6rem,
+);
+
+// -----------------------------------------------------------------------------
+// 4. Radios, bordes, sombras y transiciones
+// -----------------------------------------------------------------------------
+$radius-sm: 2px;
+$radius-md: 6px;
+$radius-lg: 12px;
+$radius-pill: 999px;
+
+$border-width: 1px;
+$border-width-strong: 2px;
+
+$shadow-sm: 0 1px 2px rgba(31, 27, 22, 0.12);
+$shadow-md: 0 6px 18px rgba(31, 27, 22, 0.12);
+$shadow-lg: 0 18px 40px rgba(31, 27, 22, 0.18);
+
+$transition-fast: 150ms ease-out;
+$transition-base: 250ms ease-out;
+
+// -----------------------------------------------------------------------------
+// 5. Layout y puntos de ruptura (estrategia Mobile-First)
+// -----------------------------------------------------------------------------
+$breakpoints: (
+  'mobile': 375px,
+  'tablet': 768px,
+  'desktop': 1440px,
+);
+
+$container-max: 1280px;
+$header-height: 4.5rem;
+$z-header: 100;
+$z-overlay: 200;

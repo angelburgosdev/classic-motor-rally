@@ -1,0 +1,20 @@
+// =============================================================================
+// styles.scss — Hoja global (punto de entrada)
+// -----------------------------------------------------------------------------
+// Arquitectura SCSS modular (patrón 7-1 simplificado):
+//   abstracts/   → tokens (_variables) + funciones y mixins. No generan CSS.
+//   base/        → reset, custom properties y estilos de documento.
+//   components/  → bloques BEM reutilizados en varias páginas.
+// Los estilos de cada página/componente Angular viven junto a su .ts
+// (encapsulados) y también consumen `abstracts`.
+// =============================================================================
+
+@use 'base/reset';
+@use 'base/tokens';
+@use 'base/base';
+
+@use 'components/section';
+@use 'components/button';
+@use 'components/badge';
+@use 'components/field';
+@use 'components/page-intro';
